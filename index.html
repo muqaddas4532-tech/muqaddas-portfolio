@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Muqaddas — AI videos, video editing, account handling, image generation and websites. One link. Complete content.">
+<link rel="icon" href="data:,">
+<title>Muqaddas — AI Videos, Editing, Accounts & Websites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#041e24; --bg2:#072a32; --ink:#fff6e9; --muted:#bcd0cb; --card:#082b33;
+  --line:rgba(255,246,233,.16); --tang:#ff7a29; --tang2:#ffa63d; --teal:#0e7c7b;
+  --teal-l:#3ec6bc; --sand:#e9c46a; --hero:#03161b; --dark-ink:#231103;
+  --grad:linear-gradient(92deg,#ff7a29,#ffa63d);
+  --shadow:0 22px 50px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;
+  line-height:1.55;overflow-x:hidden;
+  padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:40px;color:inherit}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",Manrope,sans-serif;line-height:.98;margin:0;letter-spacing:-.01em}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+section{padding:72px 0 10px;position:relative}
+.sec-head{margin-bottom:30px}
+.sec-head .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--tang2);display:flex;align-items:center;gap:12px}
+.sec-head .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-head h2{font-size:clamp(2.2rem,6.6vw,4.2rem);font-weight:800;text-transform:uppercase;margin:14px 0 12px}
+.sec-head h2 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.sec-head h2 .tg{color:var(--tang)}
+.sec-head p{color:var(--muted);margin:0;font-size:1.02rem;max-width:660px}
+.sticker{display:inline-block;background:var(--tang);color:var(--dark-ink);font-family:"IBM Plex Mono",monospace;
+  font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;
+  border-radius:4px;transform:rotate(-3deg);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.sticker.cream{background:#fff3e2;color:#07333b;transform:rotate(2deg)}
+.sticker.teal{background:var(--teal-l);color:#04262b;transform:rotate(-2deg)}
+.demo-tag{position:absolute;top:10px;left:10px;z-index:3;font-family:"IBM Plex Mono",monospace;
+  font-size:.58rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,246,233,.92);background:rgba(3,22,27,.42);border:1px solid rgba(255,246,233,.3);
+  padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px);pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;
+  padding:14px 28px;border-radius:999px;border:0;font-weight:800;font-size:1rem;text-decoration:none;
+  transition:transform .18s ease,box-shadow .18s ease}
+.btn:active{transform:scale(.97)}
+.btn-tang{background:var(--grad);color:var(--dark-ink);box-shadow:0 14px 32px rgba(255,122,41,.35)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(255,246,233,.5)}
+.btn-cream{background:#fff3e2;color:#041e24}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.play{min-width:52px;height:36px;padding:0 14px;border-radius:999px;background:rgba(4,30,36,.75);
+  border:1.5px solid rgba(255,246,233,.8);display:inline-grid;place-items:center;flex:none;
+  color:#fff6e9;font-size:.72rem;font-weight:800;letter-spacing:.06em}
+.play::after{content:"\25B6 Sound"}
+.play.view::after{content:"View"}
+
+/* nav */
+nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;
+  display:flex;align-items:center;gap:11px;min-height:44px;text-transform:uppercase;letter-spacing:.02em}
+.brand .dot{width:36px;height:36px;border-radius:10px;background:var(--grad);color:var(--dark-ink);
+  display:grid;place-items:center;font-size:1.1rem;transform:rotate(-4deg)}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.6rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:none;gap:2px}
+.nav-links a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 13px;border-radius:999px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink);background:var(--bg2)}
+.nav-cta{background:var(--grad);color:var(--dark-ink)!important;padding:11px 22px;border-radius:999px;
+  font-weight:800;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:900px){.nav-links{display:flex}}
+
+/* ===== hero: asymmetric editorial ===== */
+.hero{background:var(--hero);overflow:hidden;position:relative;padding:0}
+.hero::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,246,233,.045) 0 1px,transparent 1px 120px)}
+.hero-grid{position:relative;display:grid;grid-template-columns:34px 1fr;gap:6px;
+  padding:20px 0 6px;align-items:start}
+.side-label{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"IBM Plex Mono",monospace;
+  font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--teal-l);
+  display:flex;align-items:center;gap:14px;padding-top:8px;white-space:nowrap}
+.side-label::after{content:"";width:1px;height:64px;background:linear-gradient(var(--tang),transparent)}
+.hero-copy{padding-left:8px}
+.hero .who{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--tang2);margin:2px 0 10px}
+.hero h1{font-size:clamp(2rem,9.2vw,4.6rem);font-weight:800;text-transform:uppercase;line-height:.9}
+.hero h1 .row{display:block}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero h1 .tg{color:var(--tang)}
+.hero h1 .amp{color:var(--teal-l);font-size:.55em;vertical-align:.35em}
+.hero .sub{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.2rem,4.2vw,1.7rem);
+  font-weight:700;margin:12px 0 6px}
+.hero .sub em{font-style:normal;color:var(--tang2)}
+.hero .services{color:var(--muted);font-weight:700;font-size:.94rem;margin:0 0 16px;max-width:620px;line-height:1.5}
+.hero .services b{color:var(--ink)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin:12px 0 0;color:var(--muted);font-size:.86rem;max-width:520px}
+@media(max-width:760px){.hero-note{display:none}.hero-btns{flex-wrap:nowrap;gap:9px}.hero-btns .btn{min-height:48px;padding:11px 17px;font-size:.92rem;white-space:nowrap}.hero .who{letter-spacing:.13em;font-size:.7rem}.hero .services{font-size:.88rem}}
+.hero-note b{color:var(--tang2)}
+/* film strip of tilted reel frames */
+.showroom{position:relative;margin:16px 0 0;padding:16px 0 10px;background:#021014;
+  border-block:1px solid var(--line);overflow:hidden}
+.showroom::before,.showroom::after{content:"";position:absolute;left:0;right:0;height:14px;z-index:2;pointer-events:none;
+  background-image:radial-gradient(circle at 10px 7px,rgba(255,246,233,.5) 3.5px,transparent 4px);
+  background-size:34px 14px;background-repeat:repeat-x}
+.showroom::before{top:4px}.showroom::after{bottom:4px}
+.filmstrip{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.filmstrip::-webkit-scrollbar{display:none}
+.showroom-label{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 20px 4px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tang2)}
+.showroom-label span:last-child{color:var(--muted);letter-spacing:.08em;text-transform:none;font-family:Manrope,sans-serif;font-weight:700;font-size:.8rem}
+.frames{display:flex;gap:20px;width:max-content;padding:8px 24px}
+
+.filmstrip::before,.filmstrip::after{z-index:2}
+@keyframes slide{to{transform:translateX(-50%)}}
+.frame{position:relative;width:156px;height:234px;border-radius:18px;overflow:hidden;flex:none;
+  border:3px solid rgba(255,246,233,.85);transform:rotate(-2.5deg);background:#0a2f36}
+.frame:nth-child(even){transform:rotate(2deg) translateY(12px)}
+.frame.wide{width:300px;height:252px}
+.frame img{width:100%;height:100%;object-fit:cover;animation:kenburns 9s ease-in-out infinite alternate}
+button.frame{padding:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.frame video{width:100%;height:100%;object-fit:cover;display:block;background:#0a2f36}
+@keyframes kenburns{from{transform:scale(1.01)}to{transform:scale(1.07) translate(-1%,1%)}}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 11px;font-size:.82rem;
+  font-weight:800;background:linear-gradient(transparent,rgba(3,22,27,.9));
+  display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.frame .sticker{position:absolute;top:12px;left:10px}
+.frame .play{min-width:0;height:26px;padding:0 10px;font-size:.6rem}
+@media(max-width:760px){
+  .frames{padding:8px 14px;gap:14px}
+  .frame{width:132px;height:198px;border-width:2.5px}
+  .frame:nth-child(even){transform:rotate(2deg) translateY(9px)}
+  .showroom-label{padding:0 14px 2px}
+  .showroom-label span:last-child{display:none}
+}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:44px 1.25fr .75fr;padding:30px 0 2px}
+  .hero-side{padding-top:26px}
+}
+.hero-side{display:none}
+@media(min-width:900px){.hero-side{display:block}}
+.hero-side .big-num{font-family:"Bricolage Grotesque",sans-serif;font-size:4rem;font-weight:800;
+  color:transparent;-webkit-text-stroke:2px var(--teal);line-height:.9}
+.hero-side p{color:var(--muted);max-width:300px;font-size:.95rem}
+.hero-side .mono{color:var(--tang2);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+
+/* tangerine marquee band */
+.band-wrap{overflow:hidden;padding:16px 0 10px;margin:-6px 0 -10px}
+.band{background:var(--tang);color:var(--dark-ink);transform:rotate(-1.2deg);
+  width:104%;margin-left:-2%;overflow:hidden;position:relative;z-index:3;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.band-track{display:flex;width:max-content;animation:slide 26s linear infinite;padding:13px 0}
+.band span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:1.15rem;padding:0 18px;white-space:nowrap;display:flex;align-items:center;gap:36px}
+.band i{font-style:normal;font-size:.9rem}
+
+/* pipeline strip */
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:34px 0 0}
+.pipeline .mono{color:var(--teal-l);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-right:8px}
+.pipeline span{font-weight:800;font-size:.9rem;border:1px solid var(--line);padding:8px 16px;border-radius:999px}
+.pipeline i{color:var(--tang);font-style:normal;font-weight:800}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="brand" href="#top"><span class="dot">M</span><span>Muqaddas<small>Creative Content Studio</small></span></a>
+  <div class="nav-links">
+    <a href="#work">Work</a><a href="#styles">Styles</a><a href="#services">Services</a><a href="#beforeafter">Before/After</a>
+    <a href="#packages">Packages</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="nav-cta" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">Hire Me</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="side-label">One Link &middot; Complete Content</div>
+    <div class="hero-copy">
+      <p class="who">Muqaddas &middot; Content Creator &amp; Editor</p>
+      <h1>
+        <span class="row">Stop</span>
+        <span class="row out">Scrolling.</span>
+        <span class="row">Start <span class="tg">Growing.</span></span>
+      </h1>
+      <p class="sub">One link. <em>Complete content.</em></p>
+      <p class="services"><b>AI Videos</b> &nbsp;|&nbsp; <b>Video Editing</b> &nbsp;|&nbsp; <b>Account Handling</b> &nbsp;|&nbsp; <b>Image Generation</b> &nbsp;|&nbsp; <b>Websites</b><br><b>Realistic &middot; 3D &middot; Anime &middot; Pencil Sketch &middot; Watercolor &middot; Oil Painting</b> — images &amp; videos in every style, <b>English &amp; Urdu</b></p>
+      <div class="hero-btns">
+        <a class="btn btn-tang" href="#work">&#9654;&nbsp; Watch My Work</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">Hire Me</a>
+      </div>
+      <p class="hero-note">Everything below is <b>labelled honestly</b> — concept demos made to show style and quality. No fake clients, no fake results.</p>
+    </div>
+    <div class="hero-side">
+      <p class="mono">The Showroom</p>
+      <div class="big-num">24</div>
+      <p>Every major generation scrolling in the showroom below — videos, talking characters, pencil sketch, watercolor, anime, oil painting, images and websites. Tap any frame to watch it with sound.</p>
+      <span class="sticker">All demos labelled</span>
+    </div>
+  </div>
+  <div class="showroom">
+    <div class="showroom-label"><span>&#9654; Live Showroom — all major generations</span><span>Scrolling &middot; tap any frame for sound</span></div>
+    <div class="filmstrip" id="filmstrip" aria-label="Scrolling showroom of all demo work">
+      <div class="frames" id="frames"></div>
+    </div>
+  </div>
+</header>
+
+<div class="band-wrap"><div class="band" aria-hidden="true"><div class="band-track" id="bandTrack"></div></div></div>
+
+<div class="wrap">
+  <div class="pipeline" aria-label="How one link covers everything">
+    <span class="mono">The Pipeline</span>
+    <span>Idea</span><i>&rarr;</i><span>Image</span><i>&rarr;</i><span>AI Video</span><i>&rarr;</i>
+    <span>Editing</span><i>&rarr;</i><span>Upload &amp; Account</span><i>&rarr;</i><span>Website</span>
+  </div>
+</div>
+
+<style>
+/* ===== off-grid bento: best work ===== */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--muted);font-weight:800;
+  padding:9px 18px;border-radius:999px;min-height:42px}
+.chip.on{background:var(--tang);color:var(--dark-ink);border-color:var(--tang)}
+.bento{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:700px){
+  .bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:190px}
+  .bento .card:nth-child(1){grid-column:span 4;grid-row:span 2}
+  .bento .card:nth-child(2){grid-column:span 2;grid-row:span 2}
+  .bento .card:nth-child(3){grid-column:span 2;grid-row:span 2}
+  .bento .card:nth-child(4){grid-column:span 2;grid-row:span 2}
+  .bento .card:nth-child(5){grid-column:span 2;grid-row:span 2}
+  .bento .card:nth-child(6){grid-column:span 3;grid-row:span 2}
+  .bento .card:nth-child(7){grid-column:span 3;grid-row:span 2}
+}
+.card{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  text-align:left;padding:0;background:var(--card);width:100%;min-height:300px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+@media(min-width:700px){.card{min-height:0}}
+.bento .card:nth-child(odd){transform:rotate(-.7deg)}
+.bento .card:nth-child(even){transform:rotate(.7deg)}
+.bento .card:hover,.bento .card:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:var(--shadow);z-index:2}
+.card img.bg,.card video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease;background:#0a2f36}
+.card:hover img.bg,.card:hover video.bg{transform:scale(1.06)}
+.card .shade{position:absolute;inset:0;background:linear-gradient(200deg,transparent 38%,rgba(3,22,27,.92) 88%)}
+.card .sticker{position:absolute;top:16px;left:16px;z-index:2}
+.card .play{position:absolute;top:16px;right:16px;z-index:2}
+.card .body{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:2}
+.card .cat{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--tang2)}
+.card h3{font-size:clamp(1.35rem,3.4vw,2rem);margin:6px 0 6px;text-transform:uppercase}
+.card p{margin:0;color:#d8e4df;font-size:.94rem;max-width:460px}
+.card.hide{display:none}
+.pos-top{object-position:50% 18%}.pos-left{object-position:22% 50%}.pos-right{object-position:80% 50%}
+
+/* ===== before / after centrepiece ===== */
+.ba-section{background:var(--hero);border-block:1px solid var(--line);overflow:hidden}
+.ba-section::before{content:"BEFORE / AFTER";position:absolute;top:18px;right:-10px;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(3rem,10vw,7rem);
+  color:transparent;-webkit-text-stroke:1.5px rgba(255,246,233,.14);white-space:nowrap;pointer-events:none}
+.ba-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;position:relative;z-index:2}
+.ba-tab{border:1.5px solid rgba(255,246,233,.4);background:transparent;color:var(--ink);
+  font-weight:800;padding:10px 20px;border-radius:999px;min-height:44px}
+.ba-tab.on{background:var(--tang);color:var(--dark-ink);border-color:var(--tang)}
+.ba{--pos:50%;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;touch-action:none;
+  user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#0a2f36;
+  border:2px solid rgba(255,246,233,.25);box-shadow:var(--shadow);z-index:2}
+@media(min-width:760px){.ba{aspect-ratio:16/8}}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before-img{filter:grayscale(.85) brightness(.72) contrast(.85)}
+.ba .after-layer{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}
+.ba .after-layer img{filter:saturate(1.25) contrast(1.05)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:5px;background:var(--tang);
+  transform:translateX(-50%);box-shadow:0 0 24px rgba(255,122,41,.8);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%) rotate(-4deg);
+  width:64px;height:64px;border-radius:18px;background:var(--tang);color:var(--dark-ink);
+  display:grid;place-items:center;font-weight:800;font-size:1.3rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.55);pointer-events:none}
+.ba .tag-b,.ba .tag-a{position:absolute;top:16px;pointer-events:none;z-index:2}
+.ba .tag-b{left:16px}.ba .tag-a{right:16px}
+.ba .caption-pop{position:absolute;left:50%;bottom:8%;transform:translateX(-50%) rotate(-2deg);
+  background:var(--tang);color:var(--dark-ink);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:clamp(1rem,4.4vw,1.7rem);padding:6px 18px;border-radius:10px;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.4);display:none}
+.ba.show-caption .caption-pop{display:block}
+.ba-hint{text-align:center;color:var(--muted);font-weight:700;margin:18px 0 0;font-size:.95rem}
+.ba-hint b{color:var(--tang2)}
+.ba-range{width:100%;margin-top:14px;accent-color:var(--tang);height:36px}
+</style>
+
+<main>
+<section id="work"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Live Showroom &middot; Best Work</p>
+    <h2>Don&rsquo;t take my word.<br><span class="out">Watch</span> <span class="tg">the work.</span></h2>
+    <p>The hero demos playing right here — cartoon, cat &amp; dog, both perfume styles, biryani, an editing Before/After and the new berry juice website. Below, the Every Style gallery — pencil sketch, watercolor, anime, oil painting, plus talking AI characters in Realistic, 3D and Art styles. Tap any piece to watch it full-size <b>with sound</b>. Every example is labelled Demo &mdash; nothing here pretends to be client work.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filter work">
+    <button class="chip on" data-filter="all">All Work</button>
+    <button class="chip" data-filter="video">AI Videos</button>
+    <button class="chip" data-filter="editing">Editing</button>
+    <button class="chip" data-filter="image">Images</button>
+    <button class="chip" data-filter="web">Websites</button>
+    <button class="chip" data-filter="account">Accounts</button>
+  </div>
+  <div class="bento" id="workGrid">
+    <button class="card" data-cat="video" data-open data-video="assets/92ead063c3a8.mp4" data-img="assets/a30adfcad12d.webp" data-kicker="AI Video · Demo" data-title="Kids Cartoon Episode" data-desc="An original magic-train cartoon world with consistent characters and a hook in the first seconds — built for short episodes kids rewatch. Tap to watch with sound." data-includes="Story idea|Character consistency|Episode clips|Thumbnail">
+      <video class="bg" src="assets/92ead063c3a8.mp4" poster="assets/a30adfcad12d.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: colourful magic train cartoon with children riding through the clouds"></video>
+      <span class="shade"></span><span class="demo-tag">Demo</span><span class="play"></span>
+      <span class="body"><span class="cat">AI Video · Demo 01</span><h3>Kids Cartoon Episode</h3><p>Original characters, a flying train, and a story hook that pulls kids into the next episode.</p></span>
+    </button>
+    <button class="card" data-cat="video" data-open data-video="assets/636b3b74df81.mp4" data-img="assets/9f8559ec4b02.webp" data-kicker="AI Video · Demo" data-title="Cat &amp; Dog Dinner Reel" data-desc="A cat and a dog sitting together at a table, eating side by side — a fish-shaped cake for the cat, a bone-shaped cake for the dog. Sweet, funny and made to be shared. Tap to watch with sound." data-includes="Hook-first opening|Vertical reel format|Captions|Cover frame">
+      <video class="bg" src="assets/636b3b74df81.mp4" poster="assets/9f8559ec4b02.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: a cat and a dog eating together at a table with fish and bone shaped cakes"></video>
+      <span class="shade"></span><span class="demo-tag">Demo</span><span class="play"></span>
+      <span class="body"><span class="cat">AI Video · Demo 02</span><h3>Cat &amp; Dog Dinner</h3><p>Fish cake for her, bone cake for him — the kind of cute that earns shares.</p></span>
+    </button>
+    <button class="card" data-cat="video image" data-open data-video="assets/e27a4a5a99a1.mp4" data-img="assets/7561657933b2.webp" data-kicker="Product Ad Video · Demo" data-title="Diamond Perfume Ad" data-desc="A teal diamond-cut perfume bottle turning on marble in a realistic studio, light catching every facet — the look that makes a small brand feel expensive. Tap to watch with sound." data-includes="Product hero shot|Ad creative|Social post sizes|Story version">
+      <video class="bg" src="assets/e27a4a5a99a1.mp4" poster="assets/7561657933b2.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: teal diamond-cut perfume bottle turning on marble in studio light"></video>
+      <span class="shade"></span><span class="demo-tag">Demo</span><span class="play"></span>
+      <span class="body"><span class="cat">Product Ad · Demo 03</span><h3>Diamond Perfume Ad</h3><p>A faceted teal bottle, lit like jewellery.</p></span>
+    </button>
+    <button class="card" data-cat="video image" data-open data-video="assets/a88eeb38619a.mp4" data-img="assets/0266f75125c7.webp" data-kicker="Product Ad Video · Demo" data-title="Crescent Moon Perfume Ad" data-desc="A teal crescent-moon perfume bottle cradling a glowing amber orb — a second, completely different style for the same product, so your brand can choose its mood. Tap to watch with sound." data-includes="Product hero shot|Ad creative|Social post sizes|Story version">
+      <video class="bg" src="assets/a88eeb38619a.mp4" poster="assets/0266f75125c7.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: teal crescent moon perfume bottle with a glowing amber orb"></video>
+      <span class="shade"></span><span class="demo-tag">Demo</span><span class="play"></span>
+      <span class="body"><span class="cat">Product Ad · Demo 04</span><h3>Crescent Moon Perfume</h3><p>Same product, second style — a glowing chaand.</p></span>
+    </button>
+    <button class="card" data-cat="video image" data-open data-video="assets/170f86890ed2.mp4" data-img="assets/8d0c5a860ef2.webp" data-kicker="Restaurant Promo Video · Demo" data-title="Biryani Restaurant Promo" data-desc="Steam rising off fresh biryani with spices falling in slow motion. Food content designed to make people hungry — and to make them order. Tap to watch with sound." data-includes="Menu item promos|Offer posts|Reel covers|Story templates">
+      <video class="bg" src="assets/170f86890ed2.mp4" poster="assets/8d0c5a860ef2.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: steaming biryani dish with spices falling in slow motion"></video>
+      <span class="shade"></span><span class="demo-tag">Demo</span><span class="play"></span>
+      <span class="body"><span class="cat">Restaurant Promo · Demo 05</span><h3>Biryani Promo</h3><p>Food visuals that make people order.</p></span>
+    </button>
+    <button class="card" data-cat="editing" data-open data-img="assets/d8296852542d.webp" data-kicker="Video Editing · Demo" data-title="Editing Before / After" data-desc="The same frame, before and after editing: colour that pops, a punch-in zoom, bold caption text and a hook in the first two seconds. Demo frame — your clip gets the same treatment." data-includes="Animated captions|Zoom cuts|Sound effects|Hook + ending teaser">
+      <img class="bg" src="assets/d8296852542d.webp" alt="Demo editing before and after: dull raw frame beside a vibrant edited frame with bold Wait For It caption">
+      <span class="shade"></span><span class="demo-tag">Demo</span><span class="play view"></span>
+      <span class="body"><span class="cat">Video Editing · Demo 06</span><h3>Raw Clip &rarr; Edited Reel</h3><p>Captions, zooms and colour that keep viewers watching till the end.</p></span>
+    </button>
+    <button class="card" data-cat="web account" data-open data-img="assets/b11ba6ccf362.webp" data-kicker="Website · Demo" data-title="Berry Juice Website — Sip The Magic" data-desc="Redesigned demo concept — a berry juice website in cream and lilac with a purple splash hero, shown on laptop and phone together. Your site is built around your brand, and promoted with matching reels." data-includes="Mobile-first website|Product slider hero|Matching promo reels|Shareable link">
+      <img class="bg" src="assets/b11ba6ccf362.webp" alt="Berry juice demo website Sip The Magic in cream and lilac shown on a laptop and phone">
+      <span class="shade"></span><span class="demo-tag">Demo</span><span class="play view"></span>
+      <span class="body"><span class="cat">Website · Demo 07 · New Design</span><h3>Berry Juice Website</h3><p>&ldquo;Sip The Magic&rdquo; — cream &amp; lilac, on laptop and phone. Designed, built, promoted.</p></span>
+    </button>
+  </div>
+</div></section>
+
+<style>
+/* ===== every style gallery ===== */
+.styles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.styles-grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+.styles-grid .tile{aspect-ratio:9/14}
+@media(max-width:640px){.styles-grid .tile figcaption{font-size:.8rem;padding:24px 10px 9px}
+  .styles-grid .tile figcaption small{font-size:.66rem}}
+.style-more{position:relative;border-radius:18px;overflow:hidden;border:0;aspect-ratio:9/14;
+  background:var(--grad);color:var(--dark-ink);text-align:left;padding:20px;text-decoration:none;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:8px;transform:rotate(.6deg);
+  transition:transform .3s ease}
+.style-more:hover{transform:rotate(0)}
+.style-more .sm-k{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase}
+.style-more .sm-t{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:.98}
+.style-more .sm-d{font-weight:700;font-size:.88rem;line-height:1.45}
+.style-more .sm-a{font-weight:800;border-bottom:2.5px solid var(--dark-ink);align-self:flex-start;padding-bottom:2px}
+.styles-note{margin-top:22px;border:1.5px solid rgba(255,122,41,.55);background:rgba(255,122,41,.07);
+  border-radius:20px;padding:20px 22px}
+.styles-note h4{font-size:clamp(1.2rem,3.6vw,1.7rem);text-transform:uppercase;margin-bottom:8px}
+.styles-note h4 .tg{color:var(--tang)}
+.styles-note p{margin:0;color:var(--muted);max-width:760px}
+</style>
+
+<section id="styles"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Image &amp; Video Styles</p>
+    <h2>Every style<br><span class="out">you can</span> <span class="tg">imagine.</span></h2>
+    <p>One scene — a girl, her baby dragon and the magic train — made four ways: <b style="color:var(--ink)">plain pencil sketch, watercolor, anime and oil painting</b>. Below them, talking characters in <b style="color:var(--ink)">Realistic, 3D Cartoon and Art Style</b>. Pick the look you love; your image or video is made in that style. Tap any tile to see it full-size, videos with sound.</p>
+  </div>
+  <div class="styles-grid">
+    <button class="tile" data-open data-img="assets/4354a9f94a6e.webp" data-kicker="Pencil Sketch · Demo" data-title="Pencil Sketch — Girl, Dragon &amp; Magic Train" data-desc="The same scene in plain pencil work: fine hand-drawn shading, soft lines, no colour at all. Perfect for storybooks, colouring pages and a classic sketch look — as an image, or animated into a video." data-includes="Pencil sketch style|Image or video|Storybook &amp; colouring look|English or Urdu voice">
+      <img src="assets/4354a9f94a6e.webp" alt="Pencil sketch demo: girl with a baby dragon beside a magic steam train, drawn in plain pencil shading" loading="lazy"><span class="demo-tag">Demo</span>
+      <figcaption>Pencil Sketch<small>Plain pencil work, no colour</small></figcaption></button>
+    <button class="tile" data-open data-img="assets/60505a6a271b.webp" data-kicker="Watercolor · Demo" data-title="Watercolor — Girl, Dragon &amp; Magic Train" data-desc="The same scene washed in soft watercolor — teal and peach paint bleeding into paper, dreamy and gentle. Lovely for kids stories, invitations and calm brand content, as an image or a video." data-includes="Watercolor style|Image or video|Soft dreamy colours|English or Urdu voice">
+      <img src="assets/60505a6a271b.webp" alt="Watercolor demo: girl with a baby dragon beside a teal magic train in soft teal and peach paint" loading="lazy"><span class="demo-tag">Demo</span>
+      <figcaption>Watercolor<small>Soft paint, dreamy colours</small></figcaption></button>
+    <button class="tile" data-open data-img="assets/fcd82b84937f.webp" data-kicker="Anime · Demo" data-title="Anime — Girl, Dragon &amp; Magic Train" data-desc="The same scene in anime style under a starry night sky — big expressive eyes, glowing lanterns and a sparkling magic train. Made for story reels and characters young viewers fall in love with, as an image or a video." data-includes="Anime style|Image or video|Story reels &amp; characters|English or Urdu voice">
+      <img src="assets/fcd82b84937f.webp" alt="Anime demo: girl in green shalwar kameez with a teal baby dragon beside a glowing magic train under stars" loading="lazy"><span class="demo-tag">Demo</span>
+      <figcaption>Anime<small>Starry night, glowing train</small></figcaption></button>
+    <button class="tile" data-open data-img="assets/a5cf2d477542.webp" data-kicker="Oil Painting · Demo" data-title="Oil Painting — Girl, Dragon &amp; Magic Train" data-desc="The same scene as a rich oil painting — thick brushstrokes, deep teal and gold, like a classic canvas in a gallery. A premium, timeless look for posters, covers and brand art, as an image or a video." data-includes="Oil painting style|Image or video|Premium canvas look|English or Urdu voice">
+      <img src="assets/a5cf2d477542.webp" alt="Oil painting demo: girl in teal with a baby dragon beside a magic train, thick teal and gold brushstrokes" loading="lazy"><span class="demo-tag">Demo</span>
+      <figcaption>Oil Painting<small>Rich canvas, teal &amp; gold</small></figcaption></button>
+    <button class="tile" data-open data-video="assets/60c0160d01f3.mp4" data-img="assets/fe40f397e10e.webp" data-kicker="Talking AI Character · Realistic · English · Demo" data-title="Realistic Style — English" data-desc="A realistic AI presenter speaking English to camera — a human face for brand introductions, product explainers and ads. Also available in Urdu, and as still images in the same realistic style." data-includes="Realistic style|Image or video|English or Urdu voice|Brand presenter">
+      <video src="assets/60c0160d01f3.mp4" poster="assets/fe40f397e10e.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: realistic AI woman speaking English to camera"></video><span class="demo-tag">Demo</span><span class="play"></span>
+      <figcaption>Realistic<small>Talking character · English</small></figcaption></button>
+    <button class="tile" data-open data-video="assets/89fc23470a55.mp4" data-img="assets/54f445d4016d.webp" data-kicker="Talking AI Character · 3D Cartoon · Urdu · Demo" data-title="3D Cartoon Style — Urdu" data-desc="A 3D cartoon girl in a colourful Pakistani courtyard, speaking Urdu — for kids stories, family brands and friendly explainers. Also available in English, and as still images in the same 3D style." data-includes="3D cartoon style|Image or video|English or Urdu voice|Same character every time">
+      <video src="assets/89fc23470a55.mp4" poster="assets/54f445d4016d.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: 3D cartoon girl speaking Urdu in a Pakistani courtyard"></video><span class="demo-tag">Demo</span><span class="play"></span>
+      <figcaption>3D Cartoon<small>Talking character · Urdu</small></figcaption></button>
+    <button class="tile" data-open data-video="assets/1f03fa1fe4b5.mp4" data-img="assets/9340a412e8ba.webp" data-kicker="Talking AI Character · Art / Illustration · Urdu · Demo" data-title="Art / Illustration Style — Urdu" data-desc="A painted, illustrated character under lanterns and a crescent moon, speaking Urdu — a dreamy look for stories, poetry, fashion and premium brands. Also available in English, and as still images." data-includes="Art / illustration style|Image or video|English or Urdu voice|Premium brand look">
+      <video src="assets/1f03fa1fe4b5.mp4" poster="assets/9340a412e8ba.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: art style illustrated character speaking Urdu under lanterns"></video><span class="demo-tag">Demo</span><span class="play"></span>
+      <figcaption>Art / Illustration<small>Talking character · Urdu</small></figcaption></button>
+    <a class="style-more" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">
+      <span class="sm-k">And more styles</span>
+      <span class="sm-t">Comic &middot; Clay &middot; Pixel Art &middot; Cinematic</span>
+      <span class="sm-d">Don&rsquo;t see your style above? Ask for it — images and videos, English or Urdu.</span>
+      <span class="sm-a">Ask for your style &rarr;</span>
+    </a>
+  </div>
+  <div class="styles-note">
+    <h4>All styles available — <span class="tg">images &amp; videos</span></h4>
+    <p>Every style below can be made as a still image or a moving video, with a talking character in <b style="color:var(--ink)">English or Urdu</b> if you want one. The seven tiles above are live demos; the rest are available on request.</p>
+    <div class="style-pills">
+      <span><b>Realistic</b></span><span><b>3D Cartoon</b></span><span><b>Anime</b></span>
+      <span><b>Pencil Sketch</b></span><span><b>Watercolor</b></span><span><b>Oil Painting</b></span>
+      <span><b>Art / Illustration</b></span><span>Comic</span><span>Clay</span>
+      <span>Pixel Art</span><span>Cinematic</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="beforeafter" class="ba-section"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Before / After</p>
+    <h2>Drag it.<br><span class="tg">See the difference</span> <span class="out">yourself.</span></h2>
+    <p>No claims, no numbers — just your finger on the tangerine handle. This is what editing and design do to ordinary content.</p>
+  </div>
+  <div class="ba-tabs" role="group" aria-label="Choose before and after example">
+    <button class="ba-tab on" data-ba="photo">Photo &rarr; Poster</button>
+    <button class="ba-tab" data-ba="reel">Raw Reel &rarr; Edited Reel</button>
+    <button class="ba-tab" data-ba="product">Plain Product &rarr; Ad</button>
+  </div>
+  <div class="ba" id="baBox">
+    <img class="before-img" id="baBefore" src="assets/9a896ee1cd02.webp" alt="Before: dull, flat version">
+    <div class="after-layer"><img id="baAfter" src="assets/9a896ee1cd02.webp" alt="After: vibrant finished version"></div>
+    <span class="sticker cream tag-b">Before</span>
+    <span class="sticker tag-a">After &middot; Demo</span>
+    <div class="caption-pop" id="baCaption">WAIT FOR IT&hellip;</div>
+    <div class="handle"></div><div class="knob">&#8596;</div>
+  </div>
+  <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Before after slider">
+  <p class="ba-hint" id="baHint">Drag the handle — flat photo on the left, <b>finished poster</b> on the right.</p>
+</div></section>
+
+<style>
+/* ===== numbered service index ===== */
+.index{border-top:2px solid var(--line)}
+.svc-row{border-bottom:2px solid var(--line)}
+.svc-head{width:100%;background:transparent;border:0;text-align:left;display:grid;
+  grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:24px 4px;min-height:76px}
+.svc-head .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:clamp(1.9rem,6vw,3.4rem);line-height:1;color:transparent;
+  -webkit-text-stroke:2px var(--teal-l);min-width:1.6em}
+.svc-row.open .svc-head .num{color:var(--tang);-webkit-text-stroke:2px var(--tang)}
+.svc-head .ttl{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(1.45rem,5.4vw,2.9rem);line-height:1;display:block}
+.svc-head .dsc{color:var(--muted);font-size:.94rem;display:block;margin-top:6px;max-width:640px}
+.svc-head .plus{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);
+  display:grid;place-items:center;font-size:1.5rem;font-weight:700;flex:none;
+  transition:transform .3s ease,background .3s ease,color .3s ease}
+.svc-row.open .plus{transform:rotate(45deg);background:var(--tang);color:var(--dark-ink);border-color:var(--tang)}
+.svc-panel{display:none;padding:4px 4px 34px}
+.svc-row.open .svc-panel{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:900px){.svc-panel{padding-left:calc(1.6em + 40px)}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;border-radius:18px;overflow:hidden;border:0;padding:0;aspect-ratio:3/4;
+  background:#0a2f36;text-align:left;transition:transform .3s ease}
+.tile:nth-child(odd){transform:rotate(-.6deg)}
+.tile:nth-child(even){transform:rotate(.6deg)}
+.tile:hover{transform:rotate(0)}
+.tile.wide{aspect-ratio:16/10}
+.tile{aspect-ratio:2/3}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;background:#0a2f36}
+.tile img{animation:kenburns 10s ease-in-out infinite alternate}
+.tile .pos-top{object-position:50% 12%}
+.edit-pair{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:820px){.edit-pair{grid-template-columns:1fr 1fr}}
+.edit-pair .tile{aspect-ratio:9/13;width:100%}
+.web-shot{position:relative;width:100%;border:1px solid var(--line);border-radius:20px;overflow:hidden;padding:0;background:#021014;text-align:left;transition:transform .3s ease}
+.web-item:nth-child(1) .web-shot{transform:rotate(-1.2deg)}
+.web-item:nth-child(2) .web-shot{transform:rotate(1deg) translateY(8px)}
+.web-item:nth-child(3) .web-shot{transform:rotate(-.7deg)}
+.web-shot:hover{transform:rotate(0)!important}
+.web-shot img{width:100%;aspect-ratio:9/13;object-fit:cover;object-position:50% 30%}
+.web-grid.wide .web-shot img{aspect-ratio:auto;max-height:78dvh;object-fit:contain;background:#021014}
+.profile .highlights{display:flex;gap:10px;margin-top:10px}
+.profile .highlights span{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.55rem;font-weight:800;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.profile.after .highlights span{border-color:var(--tang);color:var(--tang2)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 13px 11px;color:#fff6e9;
+  font-weight:800;font-size:.9rem;background:linear-gradient(transparent,rgba(3,22,27,.9))}
+.tile figcaption small{display:block;font-weight:600;color:#d8e4df;font-size:.76rem}
+.tile .sticker{position:absolute;top:12px;left:12px;z-index:2}
+.tile .play{position:absolute;top:12px;right:12px;height:30px;padding:0 11px;font-size:.62rem;z-index:2}
+.includes{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.includes span{border:1px solid var(--line);font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:999px}
+.includes span::before{content:"✓ ";color:var(--tang2);font-weight:800}
+.svc-cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.svc-cta .note{color:var(--muted);font-size:.88rem;font-weight:600}
+
+/* editing frames */
+.edit-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:820px){.edit-grid{grid-template-columns:repeat(3,1fr)}}
+.edit-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.edit-card:nth-child(2){transform:rotate(.6deg)}
+.edit-frames{display:grid;grid-template-columns:1fr 1fr}
+.edit-frames figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden}
+.edit-frames img{width:100%;height:100%;object-fit:cover}
+.edit-frames .raw img{filter:grayscale(.7) brightness(.8)}
+.edit-frames .zoomed img{transform:scale(1.65);filter:saturate(1.2)}
+.edit-frames figcaption{position:absolute;top:10px;left:10px}
+.edit-frames .cap{position:absolute;left:50%;bottom:12%;transform:translateX(-50%) rotate(-2deg);
+  background:var(--tang);color:var(--dark-ink);font-weight:800;font-size:.72rem;
+  padding:3px 9px;border-radius:6px;white-space:nowrap}
+.edit-frames .sfx{position:absolute;right:8px;bottom:8px;background:var(--grad);color:var(--dark-ink);
+  font-weight:800;font-size:.66rem;padding:3px 8px;border-radius:999px}
+.edit-card .body{padding:16px 18px}
+.edit-card h4{font-size:1.12rem;margin:0 0 5px;text-transform:uppercase}
+.edit-card p{margin:0;color:var(--muted);font-size:.9rem}
+</style>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Service Index &middot; 01&ndash;06</p>
+    <h2>Everything,<br><span class="out">one</span> <span class="tg">studio.</span></h2>
+    <p>Open a row to see its demos. Short videos built around one rule: hook in the first 3 seconds, or the viewer is gone.</p>
+  </div>
+  <div class="index">
+
+  <div class="svc-row open" id="ai-videos">
+    <button class="svc-head" aria-expanded="true">
+      <span class="num">01</span>
+      <span><span class="ttl">AI Videos</span>
+      <span class="dsc">AI video generation — talking characters in Realistic, 3D &amp; Art styles (English &amp; Urdu), cartoon episodes, product ads, food promos and moral story reels. Tap any tile to watch with sound.</span></span>
+      <span class="plus">+</span>
+    </button>
+    <div class="svc-panel">
+      <div class="styles-banner">
+        <h4>Talking AI Characters — <span class="tg">3 Styles, 2 Languages</span></h4>
+        <p>Your videos and images can be made in <b style="color:var(--ink)">Realistic</b>, <b style="color:var(--ink)">3D Cartoon</b> or <b style="color:var(--ink)">Art Style</b> — with a character who actually speaks, in <b style="color:var(--ink)">English or Urdu</b>. Tap a character to hear them. Want <b style="color:var(--ink)">pencil sketch, watercolor, anime or oil painting</b> instead? See the same scene in every style in the <a href="#styles" style="color:var(--tang2);font-weight:800">Every Style gallery</a> above.</p>
+        <div class="style-pills"><span><b>Realistic</b> &middot; English</span><span><b>3D Cartoon</b> &middot; Urdu</span><span><b>Art Style</b> &middot; Urdu</span><span><b>Pencil Sketch</b></span><span><b>Watercolor</b></span><span><b>Anime</b></span><span><b>Oil Painting</b></span><span>5-second demos &middot; sound on tap</span></div>
+      </div>
+      <div class="talk-grid">
+        <button class="tile" data-open data-video="assets/60c0160d01f3.mp4" data-img="assets/fe40f397e10e.webp" data-kicker="Talking AI Character · Realistic · English · Demo" data-title="Realistic Character — English" data-desc="A realistic AI presenter speaking English to camera — ideal for brand introductions, product explainers and ads that need a human face. Also available in Urdu. Tap play and the sound is on." data-includes="Realistic style|English voiceover|Brand presenter|Ad &amp; explainer videos">
+          <video src="assets/60c0160d01f3.mp4" poster="assets/fe40f397e10e.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: realistic AI woman speaking English to camera"></video><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>Realistic &middot; English<small>Talking AI presenter</small></figcaption></button>
+        <button class="tile" data-open data-video="assets/89fc23470a55.mp4" data-img="assets/54f445d4016d.webp" data-kicker="Talking AI Character · 3D Cartoon · Urdu · Demo" data-title="3D Cartoon Character — Urdu" data-desc="A 3D cartoon girl in a colourful Pakistani courtyard, speaking Urdu — perfect for kids stories, family brands and friendly explainers. Also available in English. Tap play and the sound is on." data-includes="3D cartoon style|Urdu voiceover|Kids &amp; family content|Same character, every video">
+          <video src="assets/89fc23470a55.mp4" poster="assets/54f445d4016d.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: 3D cartoon girl speaking Urdu in a Pakistani courtyard"></video><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>3D Cartoon &middot; Urdu<small>Talking character</small></figcaption></button>
+        <button class="tile" data-open data-video="assets/1f03fa1fe4b5.mp4" data-img="assets/9340a412e8ba.webp" data-kicker="Talking AI Character · Art Style · Urdu · Demo" data-title="Art Style Character — Urdu" data-desc="A painted art-style character under lanterns and a crescent moon, speaking Urdu — a dreamy look for stories, poetry, fashion and premium brands. Also available in English. Tap play and the sound is on." data-includes="Art / illustrated style|Urdu voiceover|Story &amp; poetry videos|Premium brand look">
+          <video src="assets/1f03fa1fe4b5.mp4" poster="assets/9340a412e8ba.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: art style illustrated character speaking Urdu under lanterns"></video><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>Art Style &middot; Urdu<small>Talking character</small></figcaption></button>
+      </div>
+      <div class="tiles">
+        <button class="tile" data-open data-video="assets/92ead063c3a8.mp4" data-img="assets/a30adfcad12d.webp" data-kicker="AI Video · Demo" data-title="Kids Cartoon" data-desc="Original cartoon episodes with the same characters every time — so children recognise the series and come back for the next part." data-includes="Original story|Same characters each episode|Cliffhanger endings|Thumbnails">
+          <img src="assets/a30adfcad12d.webp" alt="Magic train kids cartoon demo video frame"><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>Kids Cartoon<small>Series episodes &amp; story reels</small></figcaption></button>
+        <button class="tile" data-open data-video="assets/636b3b74df81.mp4" data-img="assets/9f8559ec4b02.webp" data-kicker="AI Video · Demo" data-title="Cat &amp; Dog Dinner Reel" data-desc="A cat and a dog eating together at a table — fish-shaped cake for the cat, bone-shaped cake for the dog. Adorable moments made for shares and saves." data-includes="3-second hook|Vertical format|Cute captions|Share-ready ending">
+          <img src="assets/9f8559ec4b02.webp" alt="Cat and dog dinner demo video frame"><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>Cat &amp; Dog Dinner<small>Reels people share</small></figcaption></button>
+        <button class="tile" data-open data-video="assets/e27a4a5a99a1.mp4" data-img="assets/7561657933b2.webp" data-kicker="AI Video · Demo" data-title="Diamond Perfume Ad" data-desc="A teal diamond-cut bottle turning on marble in realistic studio light. Your product, lit like a luxury brand." data-includes="Hero product shot|Slow-motion feel|Offer text|Ad-ready sizes">
+          <img src="assets/7561657933b2.webp" alt="Diamond perfume ad demo video frame"><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>Diamond Perfume<small>Premium brand look</small></figcaption></button>
+        <button class="tile" data-open data-video="assets/a88eeb38619a.mp4" data-img="assets/0266f75125c7.webp" data-kicker="AI Video · Demo" data-title="Crescent Moon Perfume Ad" data-desc="A teal crescent-moon bottle cradling a glowing amber orb — a second style for the same product, so your brand can choose its mood." data-includes="Hero product shot|Slow-motion feel|Offer text|Ad-ready sizes">
+          <img src="assets/0266f75125c7.webp" alt="Crescent moon perfume ad demo video frame"><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>Crescent Moon Perfume<small>Second style, same product</small></figcaption></button>
+        <button class="tile" data-open data-video="assets/170f86890ed2.mp4" data-img="assets/8d0c5a860ef2.webp" data-kicker="AI Video · Demo" data-title="Biryani Restaurant Promo" data-desc="Steam rising off fresh biryani, spices falling in slow motion — food videos that make viewers hungry enough to order." data-includes="Menu promos|Combo offers|Weekend specials|Story versions">
+          <img src="assets/8d0c5a860ef2.webp" alt="Biryani restaurant promo demo video frame"><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>Biryani Promo<small>Food that makes people order</small></figcaption></button>
+        <button class="tile" data-open data-video="assets/99253a6f529e.mp4" data-img="assets/3075aca3ef73.webp" data-kicker="AI Video · Demo" data-title="Moral Story Reel" data-desc="A baby elephant gently lifts a fallen bird nest back into the tree — one complete, heart-warming mini-story in a single reel, with the next story teased at the end. Tap to watch with sound." data-includes="Complete mini-story|Emotional hook|Next-story teaser|Series planning">
+          <video src="assets/99253a6f529e.mp4" poster="assets/3075aca3ef73.webp" autoplay muted loop playsinline preload="metadata" data-auto aria-label="Demo video: baby elephant returning a bird nest to a tree"></video><span class="demo-tag">Demo</span><span class="play"></span>
+          <figcaption>Moral Story Reel<small>Elephant &amp; the little bird</small></figcaption></button>
+      </div>
+      <div class="includes"><span>Hook-first scripts</span><span>Vertical + horizontal</span><span>Captions included</span><span>Cover frame</span><span>Hashtags &amp; description</span></div>
+      <div class="svc-cta"><a class="btn btn-tang" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">I Want Videos Like These</a><span class="note">Demo concepts — your videos are made for your brand.</span></div>
+    </div>
+  </div>
+
+  <div class="svc-row" id="editing">
+    <button class="svc-head" aria-expanded="false">
+      <span class="num">02</span>
+      <span><span class="ttl">Video Editing</span>
+      <span class="dsc">Send a raw clip. Get back a reel people actually finish — here is exactly what changes, frame by frame.</span></span>
+      <span class="plus">+</span>
+    </button>
+    <div class="svc-panel">
+      <div class="edit-grid">
+        <div class="edit-card">
+          <div class="edit-frames">
+            <figure class="raw"><img src="assets/9f8559ec4b02.webp" alt="Raw unedited clip frame"><figcaption><span class="sticker cream">Raw</span></figcaption></figure>
+            <figure><img src="assets/9f8559ec4b02.webp" alt="Edited frame with bold captions"><figcaption><span class="sticker">Edited &middot; Demo</span></figcaption><span class="cap">DINNER IS SERVED!</span></figure>
+          </div>
+          <div class="body"><h4>Captions That Pop</h4><p>Bold animated captions, timed word by word — because most people watch on mute.</p></div>
+        </div>
+        <div class="edit-card">
+          <div class="edit-frames">
+            <figure class="raw"><img class="pos-top" src="assets/9a896ee1cd02.webp" alt="Raw flat food clip frame"><figcaption><span class="sticker cream">Raw</span></figcaption></figure>
+            <figure class="zoomed"><img src="assets/9a896ee1cd02.webp" alt="Punch-in zoom on melting cheese"><figcaption><span class="sticker">Edited &middot; Demo</span></figcaption><span class="sfx">SFX: sizzle</span></figure>
+          </div>
+          <div class="body"><h4>Zoom Cuts &amp; Sound</h4><p>Punch-in zooms on the best moment, plus sound effects that make it feel alive.</p></div>
+        </div>
+        <div class="edit-card">
+          <div class="edit-frames">
+            <figure class="raw"><img src="assets/a30adfcad12d.webp" alt="Raw cartoon clip frame"><figcaption><span class="sticker cream">Raw</span></figcaption></figure>
+            <figure><img src="assets/a30adfcad12d.webp" alt="Edited frame with hook text"><figcaption><span class="sticker">Edited &middot; Demo</span></figcaption><span class="cap">WAIT FOR THE END!</span></figure>
+          </div>
+          <div class="body"><h4>Hook + Ending Teaser</h4><p>A reason to stay in second one, and a reason to follow in the last second.</p></div>
+        </div>
+      </div>
+      <div class="edit-pair">
+        <button class="tile" data-open data-img="assets/d8296852542d.webp" data-kicker="Video Editing · Demo" data-title="Editing Before / After — Reel Frame" data-desc="The same frame before and after editing: colour that pops, a punch-in zoom and bold caption text with a hook in the first two seconds. Demo frame — your clip gets the same treatment." data-includes="Animated captions|Zoom cuts|Sound effects|Hook + ending teaser">
+          <img src="assets/d8296852542d.webp" alt="Editing before and after demo frame with bold caption"><span class="demo-tag">Demo</span>
+          <figcaption>Before / After — Reel<small>Colour, zoom &amp; captions</small></figcaption></button>
+        <button class="tile" data-open data-img="assets/ef925a6a9b9e.webp" data-kicker="Video Editing · Demo" data-title="Cooking Reel Before / After" data-desc="A plain wide kitchen clip becomes a close-up cooking reel: punch-in on the pan, warm colour, a bold SECRET INGREDIENT hook and an inset of the spices. Demo frame — send your raw clip and get this treatment." data-includes="Punch-in zoom|Bold hook text|Warm colour grade|Inset close-ups">
+          <img src="assets/ef925a6a9b9e.webp" alt="Cooking reel before and after editing demo, secret ingredient hook text"><span class="demo-tag">Demo</span>
+          <figcaption>Before / After — Cooking Reel<small>Wide shot &rarr; close-up hook</small></figcaption></button>
+      </div>
+      <div class="includes"><span>Animated captions</span><span>Zoom &amp; jump cuts</span><span>Sound effects</span><span>Music sync</span><span>Colour polish</span><span>End-screen teaser</span></div>
+      <div class="svc-cta"><a class="btn btn-tang" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">Edit My Video</a><span class="note">Demo frames — shown so you can see the editing style.</span></div>
+    </div>
+  </div>
+
+<style>
+/* account handling panels */
+.acct-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.acct-grid{grid-template-columns:1.25fr 1fr}}
+.panel{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.panel h4{font-size:1.2rem;margin:0 0 4px;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.panel .sub{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal button{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--ink);font-weight:800;font-size:.82rem;position:relative;padding:0;min-height:38px}
+.cal button::after{content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);
+  width:6px;height:6px;border-radius:50%;background:var(--dot,#ccc)}
+.cal button.on{background:var(--tang);color:var(--dark-ink);border-color:var(--tang)}
+.cal-detail{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.93rem}
+.cal-detail b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1rem}
+.cal-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.profile-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.profile{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.profile .cover{height:52px;background:linear-gradient(120deg,#8fa39e,#c2cdc8)}
+.profile.after .cover{background:url(assets/27c26abe1565.webp) center 22%/cover}
+.profile .ava{width:52px;height:52px;border-radius:50%;margin:-26px 0 0 14px;border:3px solid var(--bg2);
+  background:#c2cdc8;display:grid;place-items:center;font-weight:800;color:#4d5f5a;overflow:hidden}
+.profile.after .ava{background:url(assets/dd48456cc938.webp) center 38%/cover;color:transparent}
+.profile .pbody{padding:8px 14px 14px;font-size:.82rem}
+.profile .pbody b{display:block;font-size:.95rem}
+.profile .pbody span{color:var(--muted)}
+.profile .pill{display:inline-block;margin-top:8px;font-size:.68rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--bg)}
+.profile.after .pill{background:var(--grad);color:var(--dark-ink)}
+.caption-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.93rem;white-space:pre-line}
+.report{width:100%;border-collapse:collapse;font-size:.92rem}
+.report td{padding:9px 4px;border-bottom:1px dashed var(--line)}
+.report td:last-child{text-align:right;font-weight:800;color:var(--muted)}
+.report tr:last-child td{border-bottom:0}
+
+/* websites */
+.view-toggle{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:22px}
+.view-toggle button{border:0;background:transparent;font-weight:800;padding:9px 20px;border-radius:999px;color:var(--muted);min-height:42px}
+.view-toggle button.on{background:var(--tang);color:var(--dark-ink)}
+.web-grid{display:grid;gap:22px;grid-template-columns:1fr;justify-items:center}
+@media(min-width:900px){.web-grid{grid-template-columns:repeat(3,1fr)}}
+.web-item{display:flex;flex-direction:column;align-items:center;width:100%}
+.web-item:nth-child(1) .phone{transform:rotate(-1.6deg)}
+.web-item:nth-child(2) .phone{transform:rotate(1.2deg) translateY(8px)}
+.web-item:nth-child(3) .phone{transform:rotate(-.8deg)}
+.phone{width:min(300px,100%);background:#021014;border-radius:38px;padding:11px;box-shadow:var(--shadow);
+  border:1px solid var(--line);text-align:left;transition:width .35s ease,transform .35s ease}
+.phone:hover{transform:rotate(0)!important}
+.web-grid.wide .phone{width:100%;border-radius:18px;transform:none}
+@media(min-width:900px){.web-grid.wide{grid-template-columns:1fr}.web-grid.wide .phone{max-width:760px}}
+.screen{background:#fffaf0;color:#12333a;border-radius:29px;overflow:hidden;display:block}
+.web-grid.wide .screen{border-radius:12px}
+.screen .bar{display:flex;align-items:center;gap:6px;background:#f3ede2;padding:8px 12px;
+  font-size:.7rem;font-weight:700;color:#5f7268}
+.screen .bar i{width:8px;height:8px;border-radius:50%;background:#d8cdb8;flex:none}
+.screen .bar span{background:#fff;border-radius:6px;padding:3px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.site-hero{position:relative;display:block}
+.site-hero img{width:100%;height:170px;object-fit:cover}
+.web-grid.wide .site-hero img{height:230px}
+.site-hero .sh-text{position:absolute;inset:auto 0 0;padding:26px 16px 13px;color:#fff6e9;
+  background:linear-gradient(transparent,rgba(3,22,27,.85))}
+.site-hero .sh-text b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;display:block;line-height:1.1}
+.site-hero .sh-text span{font-size:.8rem;color:#ffe9d2}
+.site-body{padding:14px 16px 16px;display:block}
+.site-body .row{display:flex;gap:10px}
+.site-body .mini{flex:1;border:1px solid #ede3d3;border-radius:12px;padding:10px;
+  font-size:.76rem;font-weight:700;color:#3d4a47}
+.site-body .mini img{width:100%;height:56px;object-fit:cover;border-radius:8px;margin-bottom:7px}
+.site-btn{margin-top:12px;background:var(--grad);color:var(--dark-ink);text-align:center;
+  font-weight:800;border-radius:999px;padding:11px;font-size:.9rem;display:block}
+.web-label{text-align:center;margin-top:14px;font-weight:800}
+.web-label small{display:block;color:var(--muted);font-weight:600;font-size:.85rem;margin-top:4px}
+.adobe-note{border:1.5px dashed rgba(255,122,41,.55);border-radius:20px;padding:24px;
+  display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:rgba(255,122,41,.06)}
+.adobe-note .grow{flex:1;min-width:240px}
+.adobe-note h4{font-size:1.3rem;margin-bottom:6px;text-transform:uppercase}
+.adobe-note p{margin:0;color:var(--muted);font-size:.95rem}
+</style>
+
+  <div class="svc-row" id="accounts">
+    <button class="svc-head" aria-expanded="false">
+      <span class="num">03</span>
+      <span><span class="ttl">Account Handling</span>
+      <span class="dsc">You run your business. I plan, create and post the content — and show you exactly what was done, every week. All samples clearly marked Demo.</span></span>
+      <span class="plus">+</span>
+    </button>
+    <div class="svc-panel">
+      <div class="acct-grid">
+        <div class="panel">
+          <h4>30-Day Content Calendar <span class="sticker">Demo</span></h4>
+          <p class="sub">Tap any day to see what gets posted. A real calendar is planned around your business, offers and audience.</p>
+          <div class="cal" id="cal" role="group" aria-label="Demo 30 day content calendar"></div>
+          <div class="cal-detail" id="calDetail"></div>
+          <div class="cal-legend">
+            <span><i style="background:var(--tang)"></i>Reel</span>
+            <span><i style="background:var(--teal-l)"></i>Post</span>
+            <span><i style="background:var(--sand)"></i>Story</span>
+            <span><i style="background:#fff3e2"></i>Carousel</span>
+          </div>
+        </div>
+        <div style="display:grid;gap:16px;align-content:start">
+          <div class="panel">
+            <h4>Profile Makeover <span class="sticker cream">Demo</span></h4>
+            <p class="sub">How a plain profile becomes a brand people remember.</p>
+            <div class="profile-compare">
+              <div class="profile">
+                <div class="cover"></div><div class="ava">?</div>
+                <div class="pbody"><b>your.shop123</b><span>No bio. Random posts. No clear offer.</span><div class="highlights"><span></span><span></span><span></span></div><span class="pill">Before</span></div>
+              </div>
+              <div class="profile after">
+                <div class="cover"></div><div class="ava">M</div>
+                <div class="pbody"><b>Your Brand Name</b><span>Clear bio, matching covers, one style everywhere.</span><div class="highlights"><span>Shop</span><span>New</span><span>Sale</span></div><span class="pill">After &middot; Demo</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h4>Caption + Hashtags <span class="sticker teal">Demo</span></h4>
+            <p class="sub">Written for every post — hook first, hashtags matched to the topic.</p>
+            <div class="caption-box" id="captionText">Wait for the cheese pull... 🧀
+Fresh, hot and made to order. Tag someone who owes you a burger!
+#FoodLovers #BurgerTime #RestaurantPromo #FoodReels</div>
+            <div class="svc-cta"><button class="btn btn-line" id="copyCaption" type="button">Copy Example</button></div>
+          </div>
+          <div class="panel">
+            <h4>Weekly Report <span class="sticker cream">Sample Format</span></h4>
+            <p class="sub">The format you receive each week. Your real numbers go here — never invented ones.</p>
+            <table class="report">
+              <tr><td>Posts published</td><td>from your account</td></tr>
+              <tr><td>Best-performing post</td><td>from your account</td></tr>
+              <tr><td>New followers</td><td>from your account</td></tr>
+              <tr><td>Next week&rsquo;s plan</td><td>included</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="includes"><span>Content planning</span><span>Posting schedule</span><span>Captions &amp; hashtags</span><span>Profile makeover</span><span>Weekly report</span></div>
+      <div class="svc-cta"><a class="btn btn-tang" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">Handle My Account</a><span class="note">Demo samples only — no fake growth claims, ever.</span></div>
+    </div>
+  </div>
+
+  <div class="svc-row" id="images">
+    <button class="svc-head" aria-expanded="false">
+      <span class="num">04</span>
+      <span><span class="ttl">Image Generation</span>
+      <span class="dsc">Character design, thumbnails people click, product photos, sale and food posters, and complete brand looks — in any style: realistic, 3D, anime, pencil sketch, watercolor, oil painting and more. Six finished demos below, every style in the gallery above.</span></span>
+      <span class="plus">+</span>
+    </button>
+    <div class="svc-panel">
+      <div class="tiles">
+        <button class="tile" data-open data-img="assets/34c968878d84.webp" data-kicker="Image Generation · Demo" data-title="Character Design — Baby Dragon" data-desc="One original baby dragon in three poses — waving, sitting and flying — with the same face, colours and style in every pose, ready for a cartoon series." data-includes="Character reference sheet|Same face, every pose|New scenes &amp; expressions|Episode artwork">
+          <img src="assets/34c968878d84.webp" alt="Baby dragon character design demo in three poses" loading="lazy"><span class="demo-tag">Demo</span>
+          <figcaption>Character Design<small>Baby dragon, three poses</small></figcaption></button>
+        <button class="tile" data-open data-img="assets/cd505c1a03b0.webp" data-kicker="Image Generation · Demo" data-title="YouTube Thumbnail — Train Ur Gayi!" data-desc="Big expressions, bright colours and one clear idea: TRAIN UR GAYI! Thumbnails designed to win the click before the video even starts." data-includes="Bold readable text|Expressive faces|Bright contrast|A/B options">
+          <img class="pos-top" src="assets/cd505c1a03b0.webp" alt="Train Ur Gayi YouTube thumbnail demo with excited cartoon children" loading="lazy"><span class="demo-tag">Demo</span>
+          <figcaption>YouTube Thumbnail<small>&ldquo;Train Ur Gayi!&rdquo;</small></figcaption></button>
+        <button class="tile" data-open data-img="assets/50da1e143e13.webp" data-kicker="Image Generation · Demo" data-title="Product Photo — Chunky Sneaker" data-desc="A cream, pink and lilac chunky sneaker floating through petals and powder — studio-style product photos without a studio, for shops, listings and ads." data-includes="Clean backgrounds|Lifestyle scenes|Listing-ready crops|Ad versions">
+          <img src="assets/50da1e143e13.webp" alt="Cream pink and lilac chunky sneaker product photo demo" loading="lazy"><span class="demo-tag">Demo</span>
+          <figcaption>Product Photo<small>Sneaker, floating studio look</small></figcaption></button>
+        <button class="tile" data-open data-img="assets/27c26abe1565.webp" data-kicker="Image Generation · Demo" data-title="Big Sale Poster — New Collection" data-desc="An embroidered suit on a deep maroon backdrop with elegant BIG SALE type — offer posters that make a clothing shop look premium." data-includes="Offer posters|Instagram posts|Story designs|Print-ready files">
+          <img class="pos-top" src="assets/27c26abe1565.webp" alt="Big Sale new collection poster demo, embroidered suit on maroon background" loading="lazy"><span class="demo-tag">Demo</span>
+          <figcaption>Sale Poster<small>Big Sale, new collection</small></figcaption></button>
+        <button class="tile" data-open data-img="assets/9a896ee1cd02.webp" data-kicker="Image Generation · Demo" data-title="Food Poster — Taste The Fire" data-desc="A flaming burger poster with flying ingredients and bold type — food posters that stop thumbs and start orders." data-includes="Menu posters|Deal announcements|Story designs|Print-ready files">
+          <img src="assets/9a896ee1cd02.webp" alt="Taste The Fire burger food poster demo" loading="lazy"><span class="demo-tag">Demo</span>
+          <figcaption>Food Poster<small>&ldquo;Taste The Fire&rdquo; burger</small></figcaption></button>
+        <button class="tile" data-open data-img="assets/dd48456cc938.webp" data-kicker="Image Generation · Demo" data-title="Brand Identity — Kahwa House" data-desc="A complete coffee brand look in teal and tangerine: logo, coffee bag, cup, menu and coaster, all in one matching style." data-includes="Logo &amp; colours|Packaging mockups|Menu design|Social templates">
+          <img src="assets/dd48456cc938.webp" alt="Kahwa House coffee branding demo with logo, bag, cup and menu" loading="lazy"><span class="demo-tag">Demo</span>
+          <figcaption>Brand Identity<small>Kahwa House coffee</small></figcaption></button>
+      </div>
+      <div class="svc-cta"><a class="btn btn-tang" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">Create My Images</a><span class="note">All images on this page are demo artwork.</span></div>
+    </div>
+  </div>
+
+  <div class="svc-row" id="websites">
+    <button class="svc-head" aria-expanded="false">
+      <span class="num">05</span>
+      <span><span class="ttl">Websites</span>
+      <span class="dsc">Three demo concepts — redesigned berry juice in cream &amp; lilac, black-and-gold modest fashion, and a restaurant — each shown on laptop and phone together. Tap any concept to see it full-size.</span></span>
+      <span class="plus">+</span>
+    </button>
+    <div class="svc-panel">
+      <div class="view-toggle" role="group" aria-label="Preview size">
+        <button class="on" data-view="mobile" type="button">Gallery View</button>
+        <button data-view="wide" type="button">Large View</button>
+      </div>
+      <div class="web-grid" id="webGrid">
+        <div class="web-item">
+          <button class="web-shot" data-open data-img="assets/b11ba6ccf362.webp" data-kicker="Website · Demo · New Design" data-title="Berry Juice Website — Sip The Magic" data-desc="Redesigned demo concept — a berry juice website in soft cream and lilac, with a purple berry splash hero and flavour circles, shown on laptop and phone. New colours, new design. Your site is built around your brand and promoted with matching reels." data-includes="Mobile-first website|Product hero|Matching promo reels|Shareable link">
+            <img src="assets/b11ba6ccf362.webp" alt="Berry juice demo website Sip The Magic in cream and lilac on laptop and phone" loading="lazy"><span class="demo-tag">Demo</span>
+          </button>
+          <p class="web-label">Berry Juice Website<small>&ldquo;Sip The Magic&rdquo; — cream &amp; lilac, new design</small></p>
+        </div>
+        <div class="web-item">
+          <button class="web-shot" data-open data-img="assets/7cd3caf138d5.webp" data-kicker="Website · Demo · New Design" data-title="Modest Fashion Website — Own The Night" data-desc="Redesigned demo concept — a black-and-gold luxury modest fashion website with gold embroidery details and collection cards, shown on laptop and phone. New colours, new design. Promoted with sale posters and reels in the same style." data-includes="Collection pages|Product cards|Order button|Sale posters to match">
+            <img src="assets/7cd3caf138d5.webp" alt="Black and gold modest fashion demo website Own The Night on laptop and phone" loading="lazy"><span class="demo-tag">Demo</span>
+          </button>
+          <p class="web-label">Modest Fashion Website<small>&ldquo;Own The Night&rdquo; — black &amp; gold, new design</small></p>
+        </div>
+        <div class="web-item">
+          <button class="web-shot" data-open data-img="assets/f1d5d0ea1d90.webp" data-kicker="Website · Demo" data-title="Restaurant Website — Dinner, Delivered Hot" data-desc="Demo concept — a restaurant website with steaming biryani hero, menu highlights and an Order Now button, shown on laptop and phone. Promoted with food reels that link straight to the menu." data-includes="Menu section|Order button|Location &amp; timings|Food reels to match">
+            <img src="assets/f1d5d0ea1d90.webp" alt="Restaurant demo website on laptop and phone, Dinner Delivered Hot" loading="lazy"><span class="demo-tag">Demo</span>
+          </button>
+          <p class="web-label">Restaurant Website<small>&ldquo;Dinner, Delivered Hot&rdquo; — menu &amp; orders</small></p>
+        </div>
+      </div>
+      <div class="includes"><span>Mobile-first design</span><span>Fast loading</span><span>Your colours &amp; logo</span><span>Promotion plan included</span></div>
+      <div class="svc-cta"><a class="btn btn-tang" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">Build My Website</a><span class="note">Demo concepts — your site is built around your business.</span></div>
+    </div>
+  </div>
+
+  <div class="svc-row" id="adobe">
+    <button class="svc-head" aria-expanded="false">
+      <span class="num">06</span>
+      <span><span class="ttl">Adobe Accounts</span>
+      <span class="dsc">Adobe accounts available on request — details confirmed with you directly.</span></span>
+      <span class="plus">+</span>
+    </button>
+    <div class="svc-panel">
+      <div class="adobe-note">
+        <div class="grow">
+          <h4>Adobe Accounts Available</h4>
+          <p>Availability, duration and support details are confirmed with you directly before anything is agreed — just mention it in your message.</p>
+        </div>
+        <a class="btn btn-cream" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener" data-package="Adobe account enquiry">Ask About Adobe</a>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div></section>
+
+<style>
+/* ===== editorial price list ===== */
+.price-list{border-top:2px solid var(--line)}
+.pack-row{display:grid;gap:14px;padding:30px 6px;border-bottom:2px solid var(--line);align-items:start}
+@media(min-width:900px){.pack-row{grid-template-columns:1.1fr 1.4fr auto;gap:34px;align-items:center}}
+.pack-row.featured{background:var(--tang);color:var(--dark-ink);border-radius:24px;
+  padding:30px 24px;margin:14px 0;transform:rotate(-.5deg);box-shadow:0 20px 44px rgba(255,122,41,.28)}
+.pack-row .pname{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(1.9rem,5.6vw,3rem);line-height:.95}
+.pack-row .pfor{color:var(--muted);margin:10px 0 0;font-size:.95rem;max-width:340px}
+.pack-row.featured .pfor{color:#5a3410}
+.pack-row ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.97rem;font-weight:600}
+.pack-row li{display:flex;gap:10px;align-items:flex-start}
+.pack-row li::before{content:"✓";font-weight:800;color:var(--tang2);flex:none}
+.pack-row.featured li::before{color:#7a3c05}
+.pack-row .pcta{text-align:left}
+@media(min-width:900px){.pack-row .pcta{text-align:right}}
+.pack-row .price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:12px}
+.pack-row .price small{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:.82rem;color:var(--muted)}
+.pack-row.featured .price small{color:#5a3410}
+.pack-row .badge{display:inline-block;background:#041e24;color:var(--tang2);font-family:"IBM Plex Mono",monospace;
+  font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 11px;border-radius:4px;transform:rotate(-2deg);margin-bottom:14px}
+.arrow-link{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;
+  border-bottom:2.5px solid var(--tang);padding-bottom:3px;min-height:44px}
+.pack-row.featured .arrow-link{border-color:#041e24}
+
+/* process strip */
+.steps{display:grid;gap:0;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding:26px 22px 26px 0;border-bottom:1px solid var(--line)}
+@media(min-width:820px){.step{border-bottom:0;border-left:1px solid var(--line);padding-left:22px}
+  .step:first-child{border-left:0;padding-left:0}}
+.step .num{font-family:"Bricolage Grotesque",sans-serif;font-size:3rem;font-weight:800;line-height:1;
+  color:transparent;-webkit-text-stroke:2px var(--tang)}
+.step h4{font-size:1.15rem;margin:14px 0 6px;text-transform:uppercase}
+.step p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* faq */
+.faq{border-top:1px solid var(--line);max-width:880px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:800;font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;
+  padding:20px 2px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+  gap:14px;align-items:center;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.6rem;color:var(--tang);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 20px;color:var(--muted);max-width:700px}
+
+/* ===== big footer CTA + contact ===== */
+.contact{background:var(--hero);border-top:1px solid var(--line);overflow:hidden}
+.contact h2{font-size:clamp(2.6rem,9vw,6rem);font-weight:800;text-transform:uppercase;line-height:.92}
+.contact h2 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.contact h2 .tg{color:var(--tang)}
+.contact .lead{color:var(--muted);max-width:640px;margin:18px 0 30px;font-size:1.02rem}
+.contact .lead a{font-weight:800;color:var(--tang2)}
+.brief{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:820px){.brief{grid-template-columns:1fr 1fr}}
+.brief label{font-weight:800;font-size:.88rem;display:grid;gap:8px}
+.brief select,.brief input,.brief textarea{font:inherit;font-weight:600;padding:13px 15px;border-radius:13px;
+  border:1.5px solid rgba(255,246,233,.28);background:rgba(255,246,233,.06);color:var(--ink);
+  min-height:50px;width:100%}
+.brief select option{color:#07333b}
+.brief textarea{resize:vertical;min-height:88px}
+.brief .full{grid-column:1/-1}
+.brief-out{background:rgba(255,246,233,.06);border:1px dashed rgba(255,122,41,.6);border-radius:16px;
+  padding:18px;white-space:pre-line;font-size:.95rem;line-height:1.6}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.contact-actions .note{color:var(--muted);font-size:.88rem;font-weight:600}
+footer{padding:54px 0 8px;text-align:left;overflow:hidden}
+footer .mega{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(3.4rem,14.5vw,12rem);line-height:.85;color:transparent;
+  -webkit-text-stroke:2px rgba(255,246,233,.35);white-space:nowrap}
+footer .meta{color:var(--muted);font-size:.92rem;margin-top:22px;line-height:1.8}
+footer .meta a{font-weight:800;color:var(--tang2)}
+
+/* modal + floating */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal .backdrop{position:absolute;inset:0;background:rgba(3,22,27,.76);backdrop-filter:blur(4px)}
+.modal .sheet{position:relative;background:var(--card);color:var(--ink);width:min(680px,100%);
+  max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;
+  padding:0 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:760px){.modal{align-items:center;padding:24px}.modal .sheet{border-radius:26px}}
+.modal .sheet img{width:100%;max-height:66dvh;object-fit:contain;background:#021014}
+.modal .sheet video{width:100%;aspect-ratio:9/16;max-height:64dvh;object-fit:contain;background:#021014;display:block}
+.modal .sheet video[hidden],.modal .sheet img[hidden]{display:none}
+.modal .sheet .mbody{padding:22px 24px 0}
+.modal .sheet h3{font-size:1.8rem;margin:10px 0 8px;text-transform:uppercase}
+.modal .sheet p{color:var(--muted);margin:0}
+.sound-btn{position:absolute;top:14px;left:14px;z-index:5;border:1.5px solid rgba(255,246,233,.85);
+  background:var(--tang);color:var(--dark-ink);font-weight:800;font-size:.85rem;
+  padding:10px 16px;border-radius:999px;min-height:44px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.sound-btn.off{background:rgba(4,30,36,.82);color:#fff6e9}
+.styles-banner{border:1.5px solid rgba(255,122,41,.55);background:rgba(255,122,41,.07);
+  border-radius:20px;padding:20px 22px;margin-bottom:18px}
+.styles-banner h4{font-size:clamp(1.3rem,4vw,1.9rem);text-transform:uppercase;margin-bottom:8px}
+.styles-banner h4 .tg{color:var(--tang)}
+.styles-banner p{margin:0;color:var(--muted);max-width:720px}
+.style-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.style-pills span{font-weight:800;font-size:.85rem;padding:8px 15px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.style-pills b{color:var(--tang2)}
+.talk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:640px){.talk-grid{gap:9px}.talk-grid .tile figcaption{font-size:.74rem;padding:24px 8px 8px}.talk-grid .tile figcaption small{font-size:.64rem}}
+.talk-grid .tile{aspect-ratio:9/14}
+.modal .close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;
+  background:rgba(4,30,36,.7);color:#fff6e9;font-size:1.25rem;display:grid;place-items:center}
+.float-hire{position:fixed;left:50%;transform:translateX(-50%) rotate(-1deg);z-index:70;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--grad);color:var(--dark-ink);font-weight:800;text-decoration:none;
+  padding:15px 32px;border-radius:999px;box-shadow:0 14px 34px rgba(255,122,41,.45);
+  min-height:52px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+@media(min-width:900px){.float-hire{display:none}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
+.toast{background:#fff3e2;color:#041e24;position:fixed;left:50%;
+  bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);font-weight:800;padding:13px 22px;border-radius:999px;z-index:120;
+  opacity:0;pointer-events:none;transition:.3s ease;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .band-track{animation:none!important}
+}
+</style>
+
+<section id="packages"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Packages &middot; Price List</p>
+    <h2>Pick your pace.<br><span class="out">Price</span> <span class="tg">on request.</span></h2>
+    <p>Every business is different, so packages are priced after a short chat about what you need. No hidden anything — you approve the price before work starts.</p>
+  </div>
+  <div class="price-list">
+    <div class="pack-row">
+      <div><div class="pname">Starter</div>
+        <p class="pfor">For trying things out — a first batch of content that makes your page look alive.</p></div>
+      <ul>
+        <li>AI video or edited reels</li>
+        <li>Matching cover frames</li>
+        <li>Captions &amp; hashtags</li>
+        <li>Profile tidy-up tips</li>
+      </ul>
+      <div class="pcta">
+        <div class="price">Ask for price<small>depends on quantity</small></div>
+        <a class="arrow-link" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener" data-package="Starter">Ask About Starter &rarr;</a>
+      </div>
+    </div>
+    <div class="pack-row featured">
+      <div><span class="badge">Most Popular Style</span><div class="pname">Growth</div>
+        <p class="pfor">For businesses that want regular content without thinking about it every day.</p></div>
+      <ul>
+        <li>Weekly reels + posts</li>
+        <li>AI images &amp; posters</li>
+        <li>Content calendar</li>
+        <li>Captions, hashtags &amp; covers</li>
+        <li>Weekly report</li>
+      </ul>
+      <div class="pcta">
+        <div class="price">Ask for price<small>monthly plans available</small></div>
+        <a class="arrow-link" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener" data-package="Growth">Ask About Growth &rarr;</a>
+      </div>
+    </div>
+    <div class="pack-row">
+      <div><div class="pname">Full Account</div>
+        <p class="pfor">The complete package — content, account and website handled in one place.</p></div>
+      <ul>
+        <li>Everything in Growth</li>
+        <li>Full account handling</li>
+        <li>Website making &amp; updates</li>
+        <li>Promotion planning</li>
+        <li>Priority support</li>
+      </ul>
+      <div class="pcta">
+        <div class="price">Ask for price<small>custom quote for your business</small></div>
+        <a class="arrow-link" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener" data-package="Full Account">Ask About Full Account &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">How It Works</p>
+    <h2>Idea to posted,<br><span class="tg">four steps.</span></h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><h4>You Share the Idea</h4><p>Your business, your product, or just &ldquo;I need content&rdquo; — that&rsquo;s enough to start.</p></div>
+    <div class="step"><div class="num">02</div><h4>I Create</h4><p>Images, AI video and editing, built around a hook that stops the scroll.</p></div>
+    <div class="step"><div class="num">03</div><h4>You Approve</h4><p>You see everything before it goes live. Changes until it feels right.</p></div>
+    <div class="step"><div class="num">04</div><h4>Posted &amp; Reported</h4><p>Published with captions and hashtags, with a simple weekly report.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Questions</p>
+    <h2>Before <span class="out">you</span> <span class="tg">ask&hellip;</span></h2>
+  </div>
+  <div class="faq">
+    <details><summary>Are the examples on this page real client work?</summary>
+      <p>No — and they are labelled so you know. They are concept demos made to show style and quality honestly. Your work is created fresh for your brand, and I will never show you fake results to win your order.</p></details>
+    <details><summary>What do you need from me to start?</summary>
+      <p>Just your business name, what you sell, and any photos or logo you already have. If you have nothing yet, we start from your idea — that is normal.</p></details>
+    <details><summary>Can you handle everything — video, images, account and website?</summary>
+      <p>Yes, that is the point of this page: one link, complete content. You can also pick a single service if that is all you need right now.</p></details>
+    <details><summary>Can a character speak in my video — in English or Urdu?</summary>
+      <p>Yes. Talking AI characters are available in Realistic, 3D Cartoon and Art Style, speaking English or Urdu — watch the 5-second demos above and tap for sound. Images and videos can also be made in pencil sketch, watercolor, anime, oil painting, comic, clay, pixel art and cinematic styles. See the same scene in every style in the Every Style gallery above.</p></details>
+    <details><summary>How much does it cost?</summary>
+      <p>It depends on quantity and how much handling you want, so prices are quoted after a short chat. You always approve the price before work begins.</p></details>
+    <details><summary>How do I contact you?</summary>
+      <p>Use the brief builder below — pick your service, copy the ready-made message, and send it to Muqaddas on Instagram at @muqaddas_digitalmarketer.</p></details>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <p class="kicker mono" style="color:var(--tang2);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem">Hire Me &middot; @muqaddas_digitalmarketer</p>
+  <h2>Let&rsquo;s make<br><span class="out">content</span> people<br><span class="tg">stop for.</span></h2>
+  <p class="lead">DM <a href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">@muqaddas_digitalmarketer</a> on Instagram, or build your message in ten seconds first. Copy it and send it to Muqaddas on Instagram — the conversation starts with everything already clear.</p>
+  <form class="brief" id="briefForm">
+    <label>I need
+      <select id="bService">
+        <option>AI Videos</option><option>Video Editing</option><option>Image Generation</option>
+        <option>Account Handling</option><option>Website Making</option>
+        <option>Complete Package (everything)</option><option>Adobe Account Enquiry</option>
+      </select>
+    </label>
+    <label>My main goal
+      <select id="bGoal">
+        <option>More customers / orders</option><option>Grow my page</option>
+        <option>Launch something new</option><option>Look more professional</option>
+        <option>Regular content without the headache</option>
+      </select>
+    </label>
+    <label>Your name / business
+      <input id="bName" type="text" placeholder="e.g. Ahmed — Burger House" autocomplete="name">
+    </label>
+    <label>I want to start
+      <select id="bWhen">
+        <option>As soon as possible</option><option>This week</option>
+        <option>This month</option><option>Just asking for now</option>
+      </select>
+    </label>
+    <label class="full">Anything else? (optional)
+      <textarea id="bExtra" placeholder="Tell me about your product, page or idea..."></textarea>
+    </label>
+    <div class="full">
+      <div class="brief-out" id="briefOut" aria-live="polite"></div>
+      <div class="contact-actions">
+        <button class="btn btn-tang" type="button" id="copyBrief">Copy My Message</button>
+        <a class="btn btn-ghost" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">Open Instagram</a>
+        <span class="note">Then paste it in an Instagram DM to @muqaddas_digitalmarketer.</span>
+      </div>
+    </div>
+  </form>
+  <footer>
+    <div class="mega">Muqaddas</div>
+    <p class="meta">AI Videos &middot; Video Editing &middot; Account Handling &middot; Image Generation &middot; Websites &middot; Adobe Accounts<br>
+    Instagram: <a href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">@muqaddas_digitalmarketer</a><br>
+    All examples on this page are concept demos, labelled honestly.</p>
+  </footer>
+</div></section>
+</main>
+
+<a class="float-hire" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener">Hire Me &rarr;</a>
+<div class="toast" id="toast">Copied!</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="backdrop" data-close></div>
+  <div class="sheet">
+    <img id="mImg" src="assets/a30adfcad12d.webp" alt="Demo preview">
+    <video id="mVideo" controls loop playsinline preload="auto" hidden aria-label="Demo video player with sound"></video>
+    <button class="sound-btn" id="soundBtn" type="button" hidden aria-label="Toggle sound">&#128266; Sound On</button>
+    <button class="close" data-close aria-label="Close">&times;</button>
+    <div class="mbody">
+      <span class="sticker" id="mKicker">Concept Demo</span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <div class="includes" id="mIncludes"></div>
+      <div class="svc-cta">
+        <a class="btn btn-tang" href="https://www.instagram.com/muqaddas_digitalmarketer/" target="_blank" rel="noopener" data-close-link>I Want Something Like This</a>
+        <span class="note">Demo concept — yours is made for your brand.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* film-strip: ALL major generations scrolling on the front screen */
+var frames=[
+ {label:"Realistic \u00b7 English",video:"assets/60c0160d01f3.mp4",img:"assets/fe40f397e10e.webp",
+  kicker:"Talking AI Character \u00b7 Realistic \u00b7 English \u00b7 Demo",title:"Realistic Character \u2014 English",
+  desc:"A realistic AI presenter speaking English to camera. Talking characters also available in 3D and Art styles, in English or Urdu.",
+  includes:"Realistic style|English voiceover|Brand presenter|Ad videos"},
+ {label:"3D Cartoon \u00b7 Urdu",video:"assets/89fc23470a55.mp4",img:"assets/54f445d4016d.webp",
+  kicker:"Talking AI Character \u00b7 3D Cartoon \u00b7 Urdu \u00b7 Demo",title:"3D Cartoon Character \u2014 Urdu",
+  desc:"A 3D cartoon girl speaking Urdu in a Pakistani courtyard. Also available in Realistic and Art styles, English or Urdu.",
+  includes:"3D cartoon style|Urdu voiceover|Kids & family content|Same character every video"},
+ {label:"Art Style \u00b7 Urdu",video:"assets/1f03fa1fe4b5.mp4",img:"assets/9340a412e8ba.webp",
+  kicker:"Talking AI Character \u00b7 Art Style \u00b7 Urdu \u00b7 Demo",title:"Art Style Character \u2014 Urdu",
+  desc:"A painted art-style character speaking Urdu under lanterns. Also available in Realistic and 3D styles, English or Urdu.",
+  includes:"Art style|Urdu voiceover|Story & poetry videos|Premium brand look"},
+ {label:"Pencil Sketch",img:"assets/4354a9f94a6e.webp",
+  kicker:"Pencil Sketch \u00b7 Demo",title:"Pencil Sketch \u2014 Girl, Dragon & Magic Train",
+  desc:"Plain pencil work, no colour \u2014 one scene from the Every Style gallery. See all styles in the Styles section.",
+  includes:"Pencil sketch style|Image or video|Storybook look|English or Urdu voice"},
+ {label:"Watercolor",img:"assets/60505a6a271b.webp",
+  kicker:"Watercolor \u00b7 Demo",title:"Watercolor \u2014 Girl, Dragon & Magic Train",
+  desc:"The same scene in soft watercolor, teal and peach. See all styles in the Styles section.",
+  includes:"Watercolor style|Image or video|Soft dreamy colours|English or Urdu voice"},
+ {label:"Anime",img:"assets/fcd82b84937f.webp",
+  kicker:"Anime \u00b7 Demo",title:"Anime \u2014 Girl, Dragon & Magic Train",
+  desc:"The same scene in anime style under a starry sky. See all styles in the Styles section.",
+  includes:"Anime style|Image or video|Story reels|English or Urdu voice"},
+ {label:"Oil Painting",img:"assets/a5cf2d477542.webp",
+  kicker:"Oil Painting \u00b7 Demo",title:"Oil Painting \u2014 Girl, Dragon & Magic Train",
+  desc:"The same scene as a rich oil painting in teal and gold. See all styles in the Styles section.",
+  includes:"Oil painting style|Image or video|Premium canvas look|English or Urdu voice"},
+ {label:"Kids Cartoon",video:"assets/92ead063c3a8.mp4",img:"assets/a30adfcad12d.webp",
+  kicker:"AI Video \u00b7 Demo",title:"Kids Cartoon Episode",
+  desc:"An original magic-train cartoon world with consistent characters and a hook in the first seconds.",
+  includes:"Story idea|Character consistency|Episode clips|Thumbnail"},
+ {label:"Cat & Dog Dinner",video:"assets/636b3b74df81.mp4",img:"assets/9f8559ec4b02.webp",
+  kicker:"AI Video \u00b7 Demo",title:"Cat & Dog Dinner Reel",
+  desc:"A cat and a dog eating together at a table \u2014 fish-shaped cake for the cat, bone-shaped cake for the dog.",
+  includes:"Hook-first opening|Vertical reel format|Captions|Cover frame"},
+ {label:"Diamond Perfume",video:"assets/e27a4a5a99a1.mp4",img:"assets/7561657933b2.webp",
+  kicker:"Product Ad Video \u00b7 Demo",title:"Diamond Perfume Ad",
+  desc:"A teal diamond-cut perfume bottle turning on marble in a realistic studio, light catching every facet.",
+  includes:"Product hero shot|Ad creative|Social post sizes|Story version"},
+ {label:"Crescent Moon Perfume",video:"assets/a88eeb38619a.mp4",img:"assets/0266f75125c7.webp",
+  kicker:"Product Ad Video \u00b7 Demo",title:"Crescent Moon Perfume Ad",
+  desc:"A teal crescent-moon bottle cradling a glowing amber orb \u2014 a second style for the same product.",
+  includes:"Product hero shot|Ad creative|Social post sizes|Story version"},
+ {label:"Biryani Promo",video:"assets/170f86890ed2.mp4",img:"assets/8d0c5a860ef2.webp",
+  kicker:"Restaurant Promo Video \u00b7 Demo",title:"Biryani Restaurant Promo",
+  desc:"Steam rising off fresh biryani with spices falling in slow motion. Food content that makes people order.",
+  includes:"Menu item promos|Offer posts|Reel covers|Story templates"},
+ {label:"Moral Story Reel",video:"assets/99253a6f529e.mp4",img:"assets/3075aca3ef73.webp",
+  kicker:"AI Video \u00b7 Demo",title:"Moral Story Reel",
+  desc:"A baby elephant gently lifts a fallen bird nest back into the tree \u2014 one complete mini-story in a single reel.",
+  includes:"Complete mini-story|Emotional hook|Next-story teaser|Series planning"},
+ {label:"Berry Juice Website",img:"assets/b11ba6ccf362.webp",
+  kicker:"Website \u00b7 Demo \u00b7 New Design",title:"Berry Juice Website \u2014 Sip The Magic",
+  desc:"Redesigned in cream and lilac with a berry splash hero, on laptop and phone. Your site is built around your brand.",
+  includes:"Mobile-first website|Product hero|Matching promo reels|Shareable link"},
+ {label:"Black-Gold Fashion",img:"assets/7cd3caf138d5.webp",
+  kicker:"Website \u00b7 Demo \u00b7 New Design",title:"Modest Fashion Website \u2014 Own The Night",
+  desc:"Black-and-gold luxury modest fashion website with gold embroidery details, on laptop and phone.",
+  includes:"Collection pages|Product cards|Order button|Sale posters to match"},
+ {label:"Restaurant Website",img:"assets/f1d5d0ea1d90.webp",
+  kicker:"Website \u00b7 Demo",title:"Restaurant Website \u2014 Dinner, Delivered Hot",
+  desc:"A restaurant website with steaming biryani hero, menu highlights and an Order Now button, on laptop and phone.",
+  includes:"Menu section|Order button|Location & timings|Food reels to match"},
+ {label:"Baby Dragon",img:"assets/34c968878d84.webp",
+  kicker:"Image Generation \u00b7 Demo",title:"Character Design \u2014 Baby Dragon",
+  desc:"One original baby dragon in three poses, same face and colours in every pose, ready for a cartoon series.",
+  includes:"Character reference sheet|Same face, every pose|New scenes|Episode artwork"},
+ {label:"Train Ur Gayi!",img:"assets/cd505c1a03b0.webp",
+  kicker:"Image Generation \u00b7 Demo",title:"YouTube Thumbnail \u2014 Train Ur Gayi!",
+  desc:"Big expressions, bright colours and one clear idea. Thumbnails designed to win the click.",
+  includes:"Bold readable text|Expressive faces|Bright contrast|A/B options"},
+ {label:"Chunky Sneaker",img:"assets/50da1e143e13.webp",
+  kicker:"Image Generation \u00b7 Demo",title:"Product Photo \u2014 Chunky Sneaker",
+  desc:"A cream, pink and lilac chunky sneaker floating through petals \u2014 studio product photos without a studio.",
+  includes:"Clean backgrounds|Lifestyle scenes|Listing crops|Ad versions"},
+ {label:"Big Sale Poster",img:"assets/27c26abe1565.webp",
+  kicker:"Image Generation \u00b7 Demo",title:"Big Sale Poster \u2014 New Collection",
+  desc:"An embroidered suit on a deep maroon backdrop with elegant BIG SALE type.",
+  includes:"Offer posters|Instagram posts|Story designs|Print-ready files"},
+ {label:"Burger Poster",img:"assets/9a896ee1cd02.webp",
+  kicker:"Image Generation \u00b7 Demo",title:"Food Poster \u2014 Taste The Fire",
+  desc:"A flaming burger poster with flying ingredients and bold type that stops thumbs.",
+  includes:"Menu posters|Deal announcements|Story designs|Print-ready files"},
+ {label:"Kahwa House Branding",img:"assets/dd48456cc938.webp",
+  kicker:"Image Generation \u00b7 Demo",title:"Brand Identity \u2014 Kahwa House",
+  desc:"A complete coffee brand look: logo, coffee bag, cup, menu and coaster in one matching style.",
+  includes:"Logo & colours|Packaging mockups|Menu design|Social templates"},
+ {label:"Editing Before/After",img:"assets/d8296852542d.webp",
+  kicker:"Video Editing \u00b7 Demo",title:"Editing Before / After",
+  desc:"The same frame, before and after editing: colour that pops, a punch-in zoom and bold caption text.",
+  includes:"Animated captions|Zoom cuts|Sound effects|Hook + ending teaser"},
+ {label:"Cooking Reel Edit",img:"assets/ef925a6a9b9e.webp",
+  kicker:"Video Editing \u00b7 Demo",title:"Cooking Reel Before / After",
+  desc:"A plain wide kitchen clip becomes a close-up cooking reel with a bold SECRET INGREDIENT hook.",
+  includes:"Punch-in zoom|Bold hook text|Warm colour grade|Inset close-ups"}
+];
+var html="";
+for(var r=0;r<2;r++){
+  frames.forEach(function(it,i){
+    /* first pass: muted autoplay video; duplicate pass: poster only, so the loop stays light */
+    var media=(it.video&&r===0)
+      ? '<video src="'+it.video+'" poster="'+it.img+'" autoplay muted loop playsinline preload="metadata" data-auto aria-hidden="true" tabindex="-1"></video>'
+      : '<img src="'+it.img+'" alt="" loading="lazy">';
+    html+='<button type="button" class="frame'+(r===1?" dup":"")+'" data-open'
+      +(it.video?' data-video="'+it.video+'"':"")
+      +' data-img="'+it.img+'" data-kicker="'+it.kicker+'" data-title="'+it.title+'"'
+      +' data-desc="'+it.desc+'" data-includes="'+it.includes+'"'
+      +(r===1?' tabindex="-1" aria-hidden="true"':"")
+      +' aria-label="Open demo: '+it.title+'">'
+      +media
+      +'<span class="demo-tag">Demo</span>'
+      +'<span class="frame-cap" style="position:absolute;left:0;right:0;bottom:0;padding:30px 12px 11px;font-size:.8rem;font-weight:800;background:linear-gradient(transparent,rgba(3,22,27,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><span>'+it.label+'</span>'+(it.video?'<span class="play"></span>':"")+'</span></button>';
+  });
+}
+$("#frames").innerHTML=html;
+/* auto-scrolling showroom: JS scrolls the strip, pauses on hover/touch/focus,
+   and the strip can also be swiped/scrolled by hand to reach every frame */
+(function(){
+  var strip=$("#filmstrip");if(!strip)return;
+  var paused=false,resume=null,last=0;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)paused=true;
+  function pause(){paused=true;clearTimeout(resume)}
+  function later(){clearTimeout(resume);resume=setTimeout(function(){
+    if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))paused=false},1800)}
+  strip.addEventListener("pointerdown",pause);
+  strip.addEventListener("pointerup",later);
+  strip.addEventListener("pointercancel",later);
+  strip.addEventListener("touchstart",pause,{passive:true});
+  strip.addEventListener("touchend",later,{passive:true});
+  strip.addEventListener("mouseenter",pause);
+  strip.addEventListener("mouseleave",later);
+  strip.addEventListener("focusin",pause);
+  strip.addEventListener("focusout",later);
+  function tick(ts){
+    if(!paused&&!document.hidden&&!$("#modal").classList.contains("open")){
+      var dt=last?Math.min(50,ts-last):16;
+      strip.scrollLeft+=dt*0.045;
+      var half=strip.scrollWidth/2;
+      if(half>0&&strip.scrollLeft>=half)strip.scrollLeft-=half;
+    }
+    last=ts;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* tangerine marquee band */
+var bandItems=["AI Videos","Pencil Sketch","Anime","Watercolor","Oil Painting","Video Editing","Account Handling","Image Generation","Websites","Adobe Accounts","One Link — Complete Content"];
+var bandHtml="";
+for(var b=0;b<2;b++){
+  bandItems.forEach(function(t){bandHtml+="<span>"+t+" <i>&#10022;</i></span>"});
+}
+$("#bandTrack").innerHTML=bandHtml;
+
+/* demo videos: play only while on screen; still posters for reduced motion */
+(function(){
+  var vids=$$("video[data-auto]");
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    vids.forEach(function(v){v.removeAttribute("autoplay");v.pause()});
+    return;
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){var p=en.target.play();if(p&&p.catch)p.catch(function(){})}
+        else{en.target.pause()}
+      });
+    },{threshold:.25});
+    vids.forEach(function(v){io.observe(v)});
+  }
+})();
+
+/* service index accordion */
+$$(".svc-row").forEach(function(row){
+  var head=$(".svc-head",row);
+  head.addEventListener("click",function(){
+    var open=row.classList.toggle("open");
+    head.setAttribute("aria-expanded",open?"true":"false");
+  });
+});
+
+/* work filter */
+$$(".chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    $$(".chip").forEach(function(c){c.classList.remove("on")});
+    chip.classList.add("on");
+    var f=chip.getAttribute("data-filter");
+    $$("#workGrid .card").forEach(function(card){
+      var cats=(card.getAttribute("data-cat")||"").split(" ");
+      card.classList.toggle("hide",f!=="all"&&cats.indexOf(f)===-1);
+    });
+  });
+});
+
+/* modal */
+var modal=$("#modal"),soundBtn=$("#soundBtn");
+function syncSoundBtn(){
+  var vid=$("#mVideo");
+  if(vid.hidden){soundBtn.hidden=true;return}
+  soundBtn.hidden=false;
+  var on=!vid.muted&&vid.volume>0;
+  soundBtn.innerHTML=on?"\uD83D\uDD0A Sound On":"\uD83D\uDD07 Tap for Sound";
+  soundBtn.classList.toggle("off",!on);
+  soundBtn.setAttribute("aria-label",on?"Turn sound off":"Turn sound on");
+}
+soundBtn.addEventListener("click",function(){
+  var vid=$("#mVideo");
+  vid.muted=!vid.muted;
+  if(!vid.muted){vid.volume=1;var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){})}
+  syncSoundBtn();
+});
+$("#mVideo").addEventListener("volumechange",syncSoundBtn);
+function openModal(btn){
+  var vid=$("#mVideo"),img=$("#mImg"),src=btn.getAttribute("data-video");
+  /* pause muted background previews so only the tapped video plays */
+  $$("video[data-auto]").forEach(function(v){v.pause()});
+  if(src){
+    img.hidden=true;vid.hidden=false;
+    vid.poster=btn.getAttribute("data-img")||"";
+    if(vid.getAttribute("src")!==src){vid.src=src}
+    vid.muted=false;vid.volume=1;
+    try{vid.currentTime=0}catch(e){}
+    syncSoundBtn();
+    var pr=vid.play();
+    if(pr&&pr.catch)pr.catch(function(){syncSoundBtn()});
+  }else{
+    vid.pause();vid.hidden=true;img.hidden=false;
+    img.src=btn.getAttribute("data-img");
+    syncSoundBtn();
+  }
+  $("#mKicker").textContent=btn.getAttribute("data-kicker")||"Concept Demo";
+  $("#mTitle").textContent=btn.getAttribute("data-title")||"";
+  $("#mDesc").textContent=btn.getAttribute("data-desc")||"";
+  var inc=(btn.getAttribute("data-includes")||"").split("|").filter(Boolean);
+  $("#mIncludes").innerHTML=inc.map(function(i){return "<span>"+i+"</span>"}).join("");
+  modal.classList.add("open");
+  document.body.style.overflow="hidden";
+  $(".close",modal).focus();
+}
+function closeModal(){var v=$("#mVideo");v.pause();modal.classList.remove("open");document.body.style.overflow="";syncSoundBtn();
+  $$("video[data-auto]").forEach(function(x){var r=x.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight){var pr=x.play();if(pr&&pr.catch)pr.catch(function(){})}})}
+$$("[data-open]").forEach(function(b){b.addEventListener("click",function(){openModal(b)})});
+$$("[data-close]",modal).forEach(function(b){b.addEventListener("click",closeModal)});
+$("[data-close-link]",modal).addEventListener("click",closeModal);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+
+/* before / after */
+var ba=$("#baBox"),range=$("#baRange"),hint=$("#baHint");
+var baData={
+  photo:{img:"assets/9a896ee1cd02.webp",caption:false,
+    hint:'Drag the handle — flat photo on the left, <b>finished poster</b> on the right.'},
+  reel:{img:"assets/9f8559ec4b02.webp",caption:true,
+    hint:'Drag the handle — raw clip on the left, <b>edited reel with captions</b> on the right.'},
+  product:{img:"assets/7561657933b2.webp",caption:false,
+    hint:'Drag the handle — plain product shot on the left, <b>luxury ad look</b> on the right.'}
+};
+function setPos(p){
+  p=Math.max(0,Math.min(100,p));
+  ba.style.setProperty("--pos",p+"%");
+  range.value=p;
+}
+range.addEventListener("input",function(){setPos(+range.value)});
+var dragging=false;
+function posFromEvent(e){
+  var r=ba.getBoundingClientRect();
+  return ((e.clientX-r.left)/r.width)*100;
+}
+ba.addEventListener("pointerdown",function(e){dragging=true;ba.setPointerCapture(e.pointerId);setPos(posFromEvent(e))});
+ba.addEventListener("pointermove",function(e){if(dragging)setPos(posFromEvent(e))});
+ba.addEventListener("pointerup",function(){dragging=false});
+ba.addEventListener("pointercancel",function(){dragging=false});
+$$(".ba-tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    $$(".ba-tab").forEach(function(t){t.classList.remove("on")});
+    tab.classList.add("on");
+    var d=baData[tab.getAttribute("data-ba")];
+    $("#baBefore").src=d.img;$("#baAfter").src=d.img;
+    ba.classList.toggle("show-caption",d.caption);
+    hint.innerHTML=d.hint;
+    setPos(50);
+  });
+});
+
+/* demo calendar */
+var plan=[
+ {t:"Reel",c:"var(--tang)",d:"Hook reel — your best product in the first 3 seconds."},
+ {t:"Post",c:"var(--teal-l)",d:"Offer post with clear price and one call to action."},
+ {t:"Story",c:"var(--sand)",d:"Behind-the-scenes story with a poll sticker."},
+ {t:"Carousel",c:"#fff3e2",d:"Carousel — 5 tips your customers actually save."},
+ {t:"Reel",c:"var(--tang)",d:"Before/after reel showing the transformation."},
+ {t:"Post",c:"var(--teal-l)",d:"New arrival post in your brand style."},
+ {t:"Story",c:"var(--sand)",d:"Question story — collect what customers ask most."}
+];
+var cal=$("#cal"),detail=$("#calDetail");
+for(var day=1;day<=30;day++){
+  (function(day){
+    var p=plan[(day-1)%plan.length];
+    var btn=document.createElement("button");
+    btn.type="button";btn.textContent=day;
+    btn.style.setProperty("--dot",p.c);
+    btn.setAttribute("aria-label","Day "+day+": "+p.t);
+    btn.addEventListener("click",function(){
+      $$("button",cal).forEach(function(x){x.classList.remove("on")});
+      btn.classList.add("on");
+      detail.innerHTML="<b>Day "+day+" — "+p.t+" (Demo)</b>"+p.d;
+    });
+    cal.appendChild(btn);
+    if(day===1)btn.click();
+  })(day);
+}
+
+/* website view toggle */
+$$(".view-toggle button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$(".view-toggle button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+    $("#webGrid").classList.toggle("wide",b.getAttribute("data-view")==="wide");
+  });
+});
+
+/* copy helpers */
+var toast=$("#toast"),toastTimer=null;
+function showToast(msg){
+  toast.textContent=msg;toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toast.classList.remove("show")},2200);
+}
+function copyText(text,msg){
+  function done(){showToast(msg)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else{fallback()}
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){showToast("Select the text and copy it")}
+    document.body.removeChild(ta);
+  }
+}
+$("#copyCaption").addEventListener("click",function(){
+  copyText($("#captionText").textContent.trim(),"Caption copied!");
+});
+
+/* brief builder */
+var fields={service:$("#bService"),goal:$("#bGoal"),name:$("#bName"),when:$("#bWhen"),extra:$("#bExtra")};
+function briefText(){
+  var lines=["Assalam-o-Alaikum Muqaddas! I saw your portfolio and I want to work with you.",""];
+  if(fields.name.value.trim())lines.push("Name / Business: "+fields.name.value.trim());
+  lines.push("I need: "+fields.service.value);
+  lines.push("My goal: "+fields.goal.value);
+  lines.push("I want to start: "+fields.when.value);
+  if(fields.extra.value.trim())lines.push("Details: "+fields.extra.value.trim());
+  lines.push("","Please share the price and next steps. Thank you!");
+  return lines.join("\n");
+}
+function renderBrief(){$("#briefOut").textContent=briefText()}
+Object.keys(fields).forEach(function(k){
+  fields[k].addEventListener("input",renderBrief);
+  fields[k].addEventListener("change",renderBrief);
+});
+renderBrief();
+$("#copyBrief").addEventListener("click",function(){
+  copyText(briefText(),"Message copied — send it to Muqaddas!");
+});
+$("#briefForm").addEventListener("submit",function(e){e.preventDefault()});
+
+/* package buttons preselect service */
+$$("[data-package]").forEach(function(a){
+  a.addEventListener("click",function(){
+    var p=a.getAttribute("data-package");
+    if(p==="Adobe account enquiry"){fields.service.value="Adobe Account Enquiry"}
+    else if(p==="Full Account"){fields.service.value="Complete Package (everything)"}
+    else{fields.extra.value="I am interested in the "+p+" package."}
+    renderBrief();
+  });
+});
+})();
+</script>
+</body>
+</html>
